@@ -71,3 +71,18 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### Regra de prevenção registrada
 - Tentativas malsucedidas devem ficar anotadas com contexto e resultado, sem credenciais. Consultar esses registros antes de repetir procedimento; uma repetição exige correção concreta ou hipótese alterada.
 - Nenhuma falha de build, teste ou execução do jogo foi registrada até esta data; esses testes ainda não começaram.
+
+
+## 2026-11-27 — Documento de brainstorming
+
+### Feito
+- Criado `docs/BRAINSTORMING.md` como espaço separado para discutir possibilidades antes de validar decisões.
+- O documento distingue ideias em discussão de decisões aprovadas e orienta que decisões aprovadas sejam registradas em `DECISIONS.md`.
+- Incluído link para o documento no README.
+
+### Verificação
+- O README e o devlog foram lidos pela API antes da atualização para preservar o conteúdo existente.
+- A confirmação final da presença dos três arquivos será feita após os envios.
+
+### Não feito
+- Nenhuma possibilidade de design ou técnica foi aprovada ou adotada nesta etapa; as categorias estão abertas e sem propostas preenchidas.

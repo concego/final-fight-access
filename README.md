@@ -8,6 +8,7 @@ O projeto começa pela definição do alvo técnico e de um harness de trabalho 
 
 - [Contexto e objetivo](docs/PROJECT_CONTEXT.md)
 - [Escopo de acessibilidade](docs/ACCESSIBILITY_SCOPE.md)
+- [Brainstorming de possibilidades](docs/BRAINSTORMING.md)
 - [Reconhecimento técnico](docs/TECHNICAL_RECON.md)
 - [Harness e fluxo de trabalho](docs/WORK_HARNESS.md)
 - [Registro de decisões](docs/DECISIONS.md)

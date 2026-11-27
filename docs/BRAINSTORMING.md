@@ -87,3 +87,8 @@ Sem propostas registradas ainda.
 ### Recomendação provisória para discussão
 
 Para **desenvolvimento e investigação**, BizHawk é o candidato mais forte a testar primeiro por causa do suporte a SNES e das APIs de memória/eventos/script. Para **uso acessível do próprio emulador**, RetroArch parece ter documentação mais clara de navegação com leitor de tela e OCR. Não há base suficiente para chamar nenhum dos dois de solução final ou garantir compatibilidade com o alvo. Antes de adotar, confirmar versão de Final Fight 3, testar o core adequado, conferir acessibilidade real no Windows com NVDA e definir se o usuário final precisará instalar/configurar o emulador.
+
+
+### Direção acordada depois da pesquisa — 2026-11-27
+
+Anderson indicou que podemos tentar o RetroArch. Fica acordado usá-lo como **primeiro candidato para investigação e teste**, sobretudo pela acessibilidade documentada do frontend e pelo OCR. Isso substitui a recomendação anterior de começar os experimentos de uso pelo BizHawk; não transforma RetroArch em escolha final do projeto e não afirma que OCR vá cobrir a acessibilidade da ação. A viabilidade de scripts/acesso a estado interno, o core adequado para Final Fight 3, a revisão do jogo e a acessibilidade prática no Windows com NVDA ainda precisam ser avaliadas. Nenhum download, instalação ou teste foi feito nesta etapa.

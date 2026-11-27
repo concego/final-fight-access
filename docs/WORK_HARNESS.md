@@ -49,3 +49,11 @@ README.md
 A estrutura de código e scripts será definida depois de conhecer plataforma, revisão e ferramenta de modificação.
 
 - Manter toda a documentação de orientação para IA fora das releases de distribuição; ela deve ficar somente na release/pacote de backup. Conferir a composição de cada release antes de publicar.
+
+
+## Preparação dos testes via PowerShell
+
+- Anderson fará no PowerShell a maior parte das operações de preparação do ambiente para executar testes.
+- Fornecer os comandos para ele executar na CLI, em vez de presumir que o ambiente será preparado pela Zapia.
+- Conduzir o procedimento um passo por vez: enviar um único comando PowerShell por mensagem, em uma linha própria e em bloco separado, sem encadear comandos.
+- Aguardar a saída de cada etapa antes de indicar a próxima; conferir sintaxe, escaping e expansão de variáveis antes de apresentar comandos.

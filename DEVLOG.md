@@ -50,3 +50,24 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 
 ### Estado
 - Nenhum comando de preparação ou teste foi executado nesta etapa.
+
+
+## 2026-11-27 — Tentativas que falharam e como foram resolvidas
+
+### Conexão pelo servidor MCP remoto do GitHub
+- **Objetivo:** acessar operações do GitHub por MCP.
+- **Tentativa:** adicionar o servidor MCP remoto oficial do GitHub.
+- **Resultado:** o servidor recusou o cliente OAuth do Zapia; nenhuma conexão foi adicionada.
+- **Contorno:** foi usada a credencial GitHub já disponível para a API REST, que permitiu criar o repositório e gravar os arquivos.
+- **Evitar repetir:** não tentar adicionar novamente esse servidor como cliente OAuth do Zapia sem uma mudança concreta de compatibilidade/autorização. Usar a rota REST autenticada que já funcionou para este repositório.
+
+### Primeiro envio de documentação pela API de conteúdo do GitHub
+- **Objetivo:** inserir o README e os documentos no repositório.
+- **Tentativa:** enviar o README existente sem o SHA atual, e os outros arquivos usando nomes de arquivos de payload que não correspondiam aos caminhos lidos.
+- **Resultado:** a API rejeitou o README porque faltava `sha` para atualizar um arquivo existente; as demais chamadas foram rejeitadas por corpo inválido.
+- **Correção:** consultar o conteúdo existente para obter o SHA do README; conferir os nomes reais dos arquivos JSON de payload; então enviar cada arquivo pelo caminho correto. O README e todos os documentos esperados apareceram na listagem da API.
+- **Evitar repetir:** antes de atualizar um caminho existente pela Contents API, buscar e incluir seu SHA atual; confirmar caminho e arquivo de payload antes do PUT.
+
+### Regra de prevenção registrada
+- Tentativas malsucedidas devem ficar anotadas com contexto e resultado, sem credenciais. Consultar esses registros antes de repetir procedimento; uma repetição exige correção concreta ou hipótese alterada.
+- Nenhuma falha de build, teste ou execução do jogo foi registrada até esta data; esses testes ainda não começaram.

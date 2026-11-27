@@ -156,3 +156,15 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### Esclarecimento do usuário sobre a instalação
 - Anderson confirmou que não tem o RetroArch instalado no computador. A busca anterior pelo PATH, portanto, não deve ser tratada como falha do procedimento nem repetida como se pudesse confirmar a instalação.
 - Próxima etapa potencial: instalar pelo canal oficial, mas requer autorização explícita antes de fornecer/executar instrução que altere o ambiente.
+
+
+## 2026-11-27 — Fonte oficial e próximo passo para obter RetroArch
+
+### Verificação da fonte
+- A documentação oficial do Libretro para instalação no Windows recomenda a versão estável como distribuição principal e descreve-a como instalador autoextraível/portável.
+- A página oficial de distribuição lista `RetroArch-Win64-setup.exe` na pasta Windows x86_64 da versão estável 1.22.2. Também lista `RetroArch.7z`; para uma instalação nova, foi escolhido o instalador oficial, sem executar nem baixar ainda.
+- Fonte: https://docs.libretro.com/guides/install-windows/ e https://buildbot.libretro.com/stable/1.22.2/windows/x86_64/
+
+### Próxima etapa autorizada
+- Anderson autorizou receber o comando para preparar a instalação. O primeiro passo será baixar o instalador oficial para a pasta Downloads. A instalação em si só será iniciada em uma etapa posterior, depois de confirmar que o download terminou.
+- Nenhum arquivo foi baixado ou executado nesta etapa.

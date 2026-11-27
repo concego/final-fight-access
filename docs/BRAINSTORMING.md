@@ -56,3 +56,15 @@ Sem propostas registradas ainda.
 - **`TECHNICAL_RECON.md`:** fatos técnicos, hipóteses e perguntas de investigação.
 - **`DECISIONS.md`:** decisões explicitamente aprovadas ou rejeitadas e seu contexto.
 - **`DEVLOG.md`:** histórico do que foi feito, testado, verificado ou falhou. Ideias não implementadas não devem ser descritas como trabalho realizado.
+
+
+## Possibilidade em discussão: emulador, análise de imagem ou port para Windows
+
+- **Estado:** em discussão; nenhuma rota foi aprovada.
+- **Pergunta:** para criar uma experiência acessível em Windows, é mais viável operar por scripts integrados a um emulador, analisar/transformar a imagem apresentada pelo jogo, ou desenvolver um port?
+- **Leitura preliminar:** um emulador que exponha scripts, memória e eventos parece a opção mais prática para um primeiro protótipo. Por exemplo, a documentação de scripting do [BizHawk](https://tasvideos.org/Bizhawk/LuaFunctions) descreve APIs Lua para domínios de memória e callbacks/eventos. Isso apenas comprova capacidades gerais do emulador; não comprova compatibilidade com a edição de Final Fight 3 que será escolhida nem que haja um mapa de memória disponível.
+- **Scripts baseados em imagem:** podem observar a saída visual e talvez desenhar uma camada auxiliar, mas precisam reconhecer estados a partir de pixels. Animações, efeitos, fundos, transições e variações de resolução podem tornar a interpretação frágil. Transformar a imagem por si só não equivale a um port do jogo.
+- **Port para Windows:** seria uma intervenção muito maior, com necessidade de recriar ou adaptar comportamento, renderização, áudio, controles e conteúdo. Não deve ser tratado como sinônimo de adicionar uma camada de acessibilidade sobre o jogo emulado.
+- **Possível caminho de exploração, ainda não decidido:** testar uma camada de acessibilidade sobre emulador; preferir dados de memória/eventos se existirem e forem confiáveis; considerar visão computacional como alternativa ou complemento caso os dados internos não sejam acessíveis; só comparar com um port depois de esclarecer o objetivo e o custo.
+- **Perguntas em aberto:** qual versão/plataforma do jogo é o alvo? Qual emulador atende aos requisitos de uso e acessibilidade? A informação necessária pode ser obtida pela memória do jogo, por eventos do emulador ou somente pela imagem? O resultado desejado é um mod carregado no emulador ou um aplicativo Windows independente?
+- **Próximo passo de discussão:** esclarecer o alvo e quais informações acessíveis são essenciais antes de escolher ferramenta ou iniciar um experimento.

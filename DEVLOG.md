@@ -151,3 +151,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### Resultado observado
 - A saída foi vazia. Isso indica apenas que o PowerShell não localizou `retroarch.exe` pelo PATH/comando disponível nessa sessão. Não comprova que o programa não esteja instalado em outro diretório.
 - Próxima verificação: conferir alguns diretórios comuns de instalação antes de concluir que é necessário instalar ou configurar o aplicativo.
+
+
+### Esclarecimento do usuário sobre a instalação
+- Anderson confirmou que não tem o RetroArch instalado no computador. A busca anterior pelo PATH, portanto, não deve ser tratada como falha do procedimento nem repetida como se pudesse confirmar a instalação.
+- Próxima etapa potencial: instalar pelo canal oficial, mas requer autorização explícita antes de fornecer/executar instrução que altere o ambiente.

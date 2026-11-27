@@ -141,3 +141,13 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Nenhum download, instalação, configuração, script ou teste foi feito ainda.
 - Ainda precisam ser definidas a versão/revisão de Final Fight 3 e as condições do teste no Windows com NVDA.
 - Quando começarmos o preparo do ambiente, os comandos serão fornecidos para execução no PowerShell, um por mensagem, aguardando a saída de cada passo.
+
+
+## 2026-11-27 — Verificação do RetroArch no PATH do Windows
+
+### Comando executado pelo usuário
+`Get-Command retroarch.exe -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source`
+
+### Resultado observado
+- A saída foi vazia. Isso indica apenas que o PowerShell não localizou `retroarch.exe` pelo PATH/comando disponível nessa sessão. Não comprova que o programa não esteja instalado em outro diretório.
+- Próxima verificação: conferir alguns diretórios comuns de instalação antes de concluir que é necessário instalar ou configurar o aplicativo.

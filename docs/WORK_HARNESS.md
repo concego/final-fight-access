@@ -47,3 +47,5 @@ README.md
 ```
 
 A estrutura de código e scripts será definida depois de conhecer plataforma, revisão e ferramenta de modificação.
+
+- Manter toda a documentação de orientação para IA fora das releases de distribuição; ela deve ficar somente na release/pacote de backup. Conferir a composição de cada release antes de publicar.

@@ -101,3 +101,16 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### Não feito
 - Não foram definidas tecnologias, nem prometidos recursos específicos.
 - Não há release ou instrução de instalação, pois não há versão executável.
+
+
+## 2026-11-27 — Comparação inicial das rotas de implementação
+
+### Análise registrada
+- Anderson levantou a comparação entre scripts que manipulam/analisam a imagem para uma experiência tipo port Windows e operar sobre um emulador.
+- A documentação de scripting do BizHawk (TASVideos) foi consultada como exemplo: documenta Lua e APIs para domínios de memória e callbacks/eventos. Isso não confirma compatibilidade do jogo, da revisão ou do emulador com o projeto.
+- A comparação foi registrada no brainstorming como questão aberta: emulador com integração por scripts tende a ser o ponto de partida mais prático para prototipagem; análise de pixels pode ser frágil; port independente é um escopo substancialmente maior.
+
+### Estado e limites
+- Nenhuma rota, plataforma, emulador ou tecnologia foi escolhida ou aprovada.
+- Nenhum experimento, script ou teste foi feito.
+- Não houve conclusão específica sobre Final Fight 3 além da necessidade de primeiro definir versão e verificar quais dados o ambiente escolhido expõe.

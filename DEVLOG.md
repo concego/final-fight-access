@@ -129,3 +129,15 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - BizHawk parece candidato para desenvolvimento de uma camada baseada em estado interno (memória/eventos/script), mas suporte específico ao jogo e acessibilidade NVDA ainda precisam ser testados.
 - RetroArch tem a evidência documental mais clara de interface acessível e OCR de texto por imagem, mas isso é recurso do frontend e não equivale a mod específico do jogo nem garante leitura da ação.
 - Nenhum emulador ou abordagem foi aprovado, instalado ou testado nesta etapa.
+
+
+## 2026-11-27 — RetroArch escolhido para primeira avaliação
+
+### Decisão autorizada
+- Anderson concordou em tentar o RetroArch. Registrado como primeiro candidato para investigação e teste, não como escolha final de tecnologia nem como promessa de que OCR resolva as necessidades do mod.
+- A decisão anterior que favorecia BizHawk como primeiro candidato para investigação fica superada para esta etapa; BizHawk permanece opção comparativa se a necessidade de acesso a memória/eventos surgir.
+
+### Estado de execução
+- Nenhum download, instalação, configuração, script ou teste foi feito ainda.
+- Ainda precisam ser definidas a versão/revisão de Final Fight 3 e as condições do teste no Windows com NVDA.
+- Quando começarmos o preparo do ambiente, os comandos serão fornecidos para execução no PowerShell, um por mensagem, aguardando a saída de cada passo.

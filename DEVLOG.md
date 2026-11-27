@@ -114,3 +114,18 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Nenhuma rota, plataforma, emulador ou tecnologia foi escolhida ou aprovada.
 - Nenhum experimento, script ou teste foi feito.
 - Não houve conclusão específica sobre Final Fight 3 além da necessidade de primeiro definir versão e verificar quais dados o ambiente escolhido expõe.
+
+
+## 2026-11-27 — Pesquisa de mods de acessibilidade SNES e emuladores
+
+### Fontes e achados
+- Consultada a documentação oficial do RetroArch sobre acessibilidade: frontend com interface falada e serviço OCR/TTS que trabalha sobre captura de tela; a própria documentação registra limitações de OCR e configuração de serviço.
+- Consultado o repositório oficial do BizHawk: lista suporte SNES/Super Famicom, ferramentas de depuração/memória e controle programático por Lua ou C#/.NET. Consultada também a referência Lua do BizHawk, que documenta domínios de memória e callbacks/eventos.
+- Consultado o PR do BizHawk sobre NVDA: está aberto e em rascunho, propondo melhorias de acessibilidade da interface. Não é recurso confirmado na release estável.
+- Dois mods de daltonismo encontrados foram checados e excluídos como exemplos de SNES: o patch Super Bust-A-Move é para GBA; Rodrick Landmaker é para Arcade.
+- Não foi possível confirmar um mod específico de SNES para cegueira/leitor de tela entre os resultados consultados. Isso não prova inexistência.
+
+### Conclusão preliminar, não decisão
+- BizHawk parece candidato para desenvolvimento de uma camada baseada em estado interno (memória/eventos/script), mas suporte específico ao jogo e acessibilidade NVDA ainda precisam ser testados.
+- RetroArch tem a evidência documental mais clara de interface acessível e OCR de texto por imagem, mas isso é recurso do frontend e não equivale a mod específico do jogo nem garante leitura da ação.
+- Nenhum emulador ou abordagem foi aprovado, instalado ou testado nesta etapa.

@@ -30,3 +30,12 @@ Registro cronológico do trabalho realizado, das verificações e dos pontos ain
 ## Modelo para próximas entradas
 
 Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada, alterações realizadas, verificações e evidências, resultado, limitações e o que não foi feito. Manter implementação, revisão estática, build, QA automatizado, teste manual e publicação como estados distintos.
+
+## 2026-11-27 — Regra de inclusão da documentação em releases
+
+### Decisão registrada
+- A documentação de orientação para IA não deve integrar releases de distribuição; ela fica somente na release/pacote de backup.
+- A regra foi registrada no harness e no registro de decisões. A composição das releases deve ser conferida antes de qualquer publicação.
+
+### Estado
+- Nenhuma release foi criada ou alterada nesta etapa.

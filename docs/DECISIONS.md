@@ -28,3 +28,12 @@ Registrar cada pendência quando houver informação suficiente para formular a 
 - **Estado:** aprovada
 - **Decisão:** toda a documentação de orientação para IA fica excluída das releases de distribuição e incluída somente na release/pacote de backup. A composição precisa ser conferida antes de qualquer publicação.
 - **Data:** 2026-11-27
+
+
+### D-004 — Avaliar RetroArch como primeiro candidato de emulação
+- **Estado:** aprovada para investigação; não é decisão final de tecnologia.
+- **Decisão:** iniciar a avaliação prática pelo RetroArch, conforme indicação de Anderson, sem presumir que a abordagem ou o emulador serão adotados no produto final.
+- **Motivo:** oferece suporte a SNES por cores e tem documentação explícita de acessibilidade da interface e OCR de texto em imagens.
+- **Limites:** não confirma compatibilidade de Final Fight 3, acessibilidade satisfatória com NVDA no ambiente do usuário, nem acesso programático aos dados internos necessários a uma camada de acessibilidade.
+- **Próxima etapa:** definir a versão do jogo e preparar a avaliação no Windows, fornecendo os comandos de PowerShell um de cada vez conforme o fluxo acordado.
+- **Data:** 2026-11-27

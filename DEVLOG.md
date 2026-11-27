@@ -86,3 +86,18 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 
 ### Não feito
 - Nenhuma possibilidade de design ou técnica foi aprovada ou adotada nesta etapa; as categorias estão abertas e sem propostas preenchidas.
+
+
+## 2026-11-27 — README voltado a quem usará o mod
+
+### Feito
+- Reescrito o README para apresentar o projeto ao público usuário: objetivo, estado, funcionamento esperado em termos gerais, tecnologias, disponibilidade, instalação futura e aviso de distribuição.
+- Tecnologias, funcionalidades específicas e procedimento de instalação são identificados como ainda não definidos, pois não houve implementação nem escolha técnica.
+
+### Verificação
+- O README e o devlog foram consultados pela API antes da atualização para preservar o registro existente.
+- A confirmação da nova versão será feita pela resposta de atualização do GitHub.
+
+### Não feito
+- Não foram definidas tecnologias, nem prometidos recursos específicos.
+- Não há release ou instrução de instalação, pois não há versão executável.

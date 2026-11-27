@@ -57,3 +57,10 @@ A estrutura de código e scripts será definida depois de conhecer plataforma, r
 - Fornecer os comandos para ele executar na CLI, em vez de presumir que o ambiente será preparado pela Zapia.
 - Conduzir o procedimento um passo por vez: enviar um único comando PowerShell por mensagem, em uma linha própria e em bloco separado, sem encadear comandos.
 - Aguardar a saída de cada etapa antes de indicar a próxima; conferir sintaxe, escaping e expansão de variáveis antes de apresentar comandos.
+
+
+## Registro de procedimentos que falharem
+
+- Quando uma tentativa der errado, registrar no devlog o objetivo, o procedimento/comando tentado, o contexto e a saída ou erro observado, o que se concluiu e a alternativa/correção aplicada. Não registrar segredos ou credenciais.
+- Antes de repetir uma tentativa que falhou, consultar o registro. Não repetir o mesmo procedimento nas mesmas condições sem antes identificar uma correção concreta ou uma hipótese diferente e explicar por que a nova tentativa pode mudar o resultado.
+- Distinguir falha confirmada, erro de uso/parametrização, bloqueio externo e resultado inconclusivo; não generalizar além da evidência.

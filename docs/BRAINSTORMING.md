@@ -68,3 +68,22 @@ Sem propostas registradas ainda.
 - **Possível caminho de exploração, ainda não decidido:** testar uma camada de acessibilidade sobre emulador; preferir dados de memória/eventos se existirem e forem confiáveis; considerar visão computacional como alternativa ou complemento caso os dados internos não sejam acessíveis; só comparar com um port depois de esclarecer o objetivo e o custo.
 - **Perguntas em aberto:** qual versão/plataforma do jogo é o alvo? Qual emulador atende aos requisitos de uso e acessibilidade? A informação necessária pode ser obtida pela memória do jogo, por eventos do emulador ou somente pela imagem? O resultado desejado é um mod carregado no emulador ou um aplicativo Windows independente?
 - **Próximo passo de discussão:** esclarecer o alvo e quais informações acessíveis são essenciais antes de escolher ferramenta ou iniciar um experimento.
+
+
+## Pesquisa: precedentes de acessibilidade e emulador (2026-11-27)
+
+### Exemplos encontrados e limites da pesquisa
+
+- Não consegui confirmar, nas fontes consultadas, um mod de acessibilidade feito especificamente para um jogo de SNES e voltado à cegueira/leitor de tela. Isso não prova que nenhum exista; significa apenas que os resultados encontrados não sustentaram esse exemplo.
+- A documentação oficial do [RetroArch Accessibility Guide](https://docs.libretro.com/guides/retroarch-accessibility-guide/) descreve recursos de acessibilidade do próprio frontend: navegação falada da interface e um AI Service que captura uma imagem e pode reconhecer/falar texto do jogo. É um precedente pertinente para OCR em jogos emulados, mas não é um mod específico de SNES nem compreensão contínua da ação. A documentação alerta que OCR pode errar e exige configurar um serviço externo.
+- Dois resultados que pareciam relevantes não eram SNES: [Super Bust-A-Move for color-blind people](https://www.romhacking.net/hacks/3235/) é listado para Game Boy Advance; [Rodrick Landmaker Colorblind Mod](https://www.romhacking.net/hacks/6985/) é listado para Arcade. Servem como exemplos de patches de cor para outras plataformas, não como precedentes de SNES.
+
+### Candidato a emulador para desenvolvimento
+
+- O [BizHawk](https://github.com/TASEmulators/BizHawk) lista SNES/Super Famicom entre os sistemas suportados, dispõe de ferramentas de depuração/memória e descreve controle programático por Lua ou C#/.NET. Isso o torna um candidato forte para experimentos que precisem consultar estado interno e automatizar testes. As [funções de Lua](https://tasvideos.org/Bizhawk/LuaFunctions) incluem leitura de domínios de memória e eventos/callbacks. Ainda falta provar que a revisão escolhida do Final Fight 3 funciona no core e identificar dados úteis do jogo.
+- Há uma proposta aberta, ainda em rascunho, no projeto do BizHawk para [melhorar compatibilidade com NVDA](https://github.com/TASEmulators/BizHawk/pull/4677), descrevendo falhas de anúncios de foco nos menus e ferramentas. Isso é evidência de que a acessibilidade do frontend não deve ser presumida como resolvida. Não usar essa proposta como se já estivesse incorporada à versão estável.
+- O RetroArch tem documentação explícita para leitor de tela no frontend e OCR/text-to-speech de texto capturado, portanto é candidato melhor quando a necessidade principal for interface do emulador acessível ou leitura ocasional de texto na tela. Isso não demonstra que ofereça a mesma integração programática de memória necessária para um mod consciente do estado do jogo.
+
+### Recomendação provisória para discussão
+
+Para **desenvolvimento e investigação**, BizHawk é o candidato mais forte a testar primeiro por causa do suporte a SNES e das APIs de memória/eventos/script. Para **uso acessível do próprio emulador**, RetroArch parece ter documentação mais clara de navegação com leitor de tela e OCR. Não há base suficiente para chamar nenhum dos dois de solução final ou garantir compatibilidade com o alvo. Antes de adotar, confirmar versão de Final Fight 3, testar o core adequado, conferir acessibilidade real no Windows com NVDA e definir se o usuário final precisará instalar/configurar o emulador.

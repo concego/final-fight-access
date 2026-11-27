@@ -23,3 +23,8 @@ Registrar cada pendência quando houver informação suficiente para formular a 
 - Prioridades e critérios de aceitação de acessibilidade.
 - Ferramentas e verificações que formarão o harness concreto.
 - Estratégia de distribuição compatível com as restrições do jogo e do mod.
+
+### D-003 — Documentação de orientação para IA somente no backup
+- **Estado:** aprovada
+- **Decisão:** toda a documentação de orientação para IA fica excluída das releases de distribuição e incluída somente na release/pacote de backup. A composição precisa ser conferida antes de qualquer publicação.
+- **Data:** 2026-11-27

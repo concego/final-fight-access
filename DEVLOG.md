@@ -39,3 +39,14 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 
 ### Estado
 - Nenhuma release foi criada ou alterada nesta etapa.
+
+
+## 2026-11-27 — Fluxo de preparo do ambiente de testes
+
+### Procedimento registrado
+- Anderson fará pelo PowerShell a maior parte das operações de preparação do ambiente para executar testes.
+- Os comandos serão fornecidos para execução na CLI, um por mensagem e um passo por vez, sem encadear comandos.
+- A próxima etapa deve considerar a saída observada do comando anterior; não presumir que uma operação foi executada com sucesso sem verificar o retorno.
+
+### Estado
+- Nenhum comando de preparação ou teste foi executado nesta etapa.

@@ -665,3 +665,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### 2026-11-28 — NCI UDP endpoint present under verbose MesenCE launch
 - After launching RetroArch with verbose logging, Anderson's screenshot shows `Get-NetUDPEndpoint -LocalPort 55355` returned `LocalAddress 0.0.0.0`, `LocalPort 55355`, `OwningProcess 8244`. This differs from the earlier empty endpoint result while the earlier instance had likely been closed.
 - UDP NCI is bound to all IPv4 interfaces, consistent with the previously documented risk; the pre-existing Windows inbound UDP 55355 block rule was created for this reason. Do not disable/remove the rule. Continue only via `127.0.0.1` and verify the PID 8244 executable before status request. No memory read has occurred.
+
+
+### 2026-11-28 — NCI listener belongs to RetroArch process
+- Anderson's screenshot confirms UDP endpoint `0.0.0.0:55355` is owned by PID 8244, and `Get-Process -Id 8244` identifies `retroarch` at `C:\RetroArch-Win64\retroarch.exe`. Thus the listener is the expected RetroArch instance, not another process.
+- The launched session used MesenCE explicitly and log showed Final Fight 3 ROM load success, though exact active core has not yet been confirmed by NCI status. Next step is to rerun the existing status-only helper now that the actual RetroArch NCI listener is confirmed present. Still no memory read.

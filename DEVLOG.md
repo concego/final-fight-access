@@ -322,3 +322,14 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Anderson sugeriu criar um `.bat` para abrir o RetroArch com `--accessibility` em cada sessão.
 - A proposta evita redigitar o comando e contorna a falta de persistência sem modificar o arquivo de configuração.
 - Registrada no brainstorming como proposta, não como decisão aprovada. Nenhum `.bat` foi criado; local e formato de uso permanecem pendentes.
+
+
+## 2026-11-28 — Decisão e criação local planejada do lançador
+
+### Decisão de Anderson
+- O `.bat` ficará na pasta local do projeto `C:\Users\aande\Documents\TI\programando\ff3`.
+- O arquivo servirá somente para abrir `C:\RetroArch-Win64\retroarch.exe` com o argumento `--accessibility`; não é necessário tornar a configuração persistente.
+- O lançador é local para preparo/testes e não deve ser incluído em releases de distribuição.
+
+### Próximo passo
+- Fornecer um único comando PowerShell para criar o lançador, evitando sobrescrever um arquivo de mesmo nome. A criação ainda não foi confirmada pelo usuário.

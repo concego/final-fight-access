@@ -185,3 +185,14 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Anderson enviou uma captura mostrando a entrada de desinstalação `RetroArch` e `DisplayIcon` em `C:\RetroArch-Win64\retroarch.exe`.
 - Registro do Windows confirma o executável instalado nesse caminho. Ainda não houve confirmação de inicialização nem teste de acessibilidade/fala.
 - Próximo passo: iniciar o executável e observar se o RetroArch abre; depois avaliar navegação com NVDA.
+
+
+## 2026-11-28 — Configuração inicial de acessibilidade do RetroArch
+
+### Documentação consultada
+- Consultado o guia oficial de acessibilidade do RetroArch: https://docs.libretro.com/guides/retroarch-accessibility-guide/
+- O guia indica que a acessibilidade do frontend pode ser habilitada por uma sequência de teclas e persistida com Save Configuration on Exit. Também alerta que versões mais novas usam Ozone por padrão e que o guia assume o menu XMB.
+- O serviço OCR/AI é um recurso separado e opcional; opera sobre capturas de tela, pode errar e exige configurar um serviço externo. Não é necessário para habilitar a fala da interface.
+
+### Estado
+- Nenhuma configuração foi alterada nem a sequência foi executada nesta etapa. O usuário ainda não confirmou se o RetroArch iniciou.

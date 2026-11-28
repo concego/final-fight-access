@@ -237,3 +237,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - A captura do PowerShell mostra `C:\RetroArch-Win64\retroarch.cfg` como resultado da busca por `retroarch.cfg`.
 - Localização confirmada; ainda não foi lido nem alterado o valor de acessibilidade.
 - Próximo passo: ler somente a linha `accessibility_enable` para decidir a correção mínima, se necessária.
+
+
+### Valor atual da acessibilidade encontrado no arquivo de configuração
+- A captura do PowerShell mostra `C:\RetroArch-Win64\retroarch.cfg:1:accessibility_enable = "false"`.
+- Isso explica por que a acessibilidade não permaneceu ativa após fechar o programa.
+- Próximo procedimento: criar um backup do arquivo antes de alterar somente esse valor para `true`; fazer e conferir uma etapa por vez. O RetroArch estava fechado após a tentativa anterior, segundo o relato do usuário.

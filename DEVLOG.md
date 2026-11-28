@@ -543,3 +543,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### Second static checker assumption corrected
 - A second validation attempt used exact list membership for `Send-NciCommand 'GET_STATUS'`, but the call is embedded in `$status = ...`; it stopped before any repository write or publication.
 - Replaced that assumption with extraction of the literal command arguments via regex. It now verifies the exact two outgoing commands `GET_STATUS` and `READ_CORE_RAM 7E0558 1`, loopback target `127.0.0.1:55355`, and absence of any write/read-core-memory command. Static review passes.
+
+
+### NCI `READ_CORE_RAM` fallback helper added
+- Added `tools/test-retroarch-nci-cheevos-read.ps1` in commit `77202c5fd6168e65a9311f6c3ee10b2cebfd61ac`.
+- Static review confirms it sends `GET_STATUS` and, only if content is loaded/paused/playing, sends one read-only `READ_CORE_RAM 7E0558 1` request to `127.0.0.1:55355`; no write/cheat/control commands.
+- This probes whether RetroArch's CHEEVOS path can read the candidate address; it does not assume that the candidate is mapped or that CHEEVOS support is active. Local download and execution remain pending.

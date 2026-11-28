@@ -215,3 +215,10 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Anderson apontou que bastava usar `Alt+F4` para fechar o RetroArch. A sugestão anterior de `Stop-Process` foi desnecessária; preferir o atalho normal da janela quando o programa responde.
 - Não há confirmação de que `Stop-Process` tenha sido executado.
 - Próximo passo previsto: abrir o RetroArch com `--accessibility` pela CLI, conforme a alternativa documentada, e observar se a fala é iniciada.
+
+
+### Teste bem-sucedido da acessibilidade do RetroArch por linha de comando
+- Anderson executou `C:\RetroArch-Win64\retroarch.exe --accessibility` e informou que funcionou; a fala foi ativada e ele gostou da experiência.
+- **Validação:** confirmação manual do usuário de que o recurso funcionou.
+- O argumento foi usado no lançamento; ainda não se confirmou que a opção Accessibility Enable foi salva para inicializações normais. Nenhuma configuração persistente foi alterada nesta etapa.
+- Próximo passo possível: salvar a acessibilidade nas configurações do RetroArch para que fique ativa sem precisar passar o argumento em cada abertura.

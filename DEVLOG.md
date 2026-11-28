@@ -339,3 +339,11 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Anderson confirmou que a criação/uso do lançador foi bem-sucedida: “Bingo! Agora temos um jeito fácil e rápido de fazer quando precisar”.
 - O procedimento aprovado cria `C:\Users\aande\Documents\TI\programando\ff3\abrir-retroarch-acessivel.bat`, que apenas inicia `C:\RetroArch-Win64\retroarch.exe --accessibility`.
 - **Resultado:** caminho rápido para abrir o RetroArch com fala em futuras sessões, sem editar `retroarch.cfg`. A persistência global da configuração continua desnecessária para o fluxo atual.
+
+
+## 2026-11-28 — Investigação da extensão `.sfc`
+
+- Anderson relatou que o RetroArch aparentemente não aceita `Final Fight 3 (USA).sfc`.
+- A documentação oficial do core Snes9x lista `.sfc` entre as extensões suportadas, junto com `.smc`, `.swc`, `.fig`, `.bs` e `.st`: https://docs.libretro.com/library/snes9x/
+- Portanto, `.sfc` é uma extensão compatível; o nome `Final Fight 3 (USA).sfc` não demonstra por si só uma incompatibilidade. O RetroArch precisa de um core carregado; a hipótese a verificar é se o core Snes9x está instalado/selecionado ou qual mensagem foi anunciada ao tentar abrir o arquivo.
+- Ainda não foi confirmado se o core está instalado, nem se o arquivo foi efetivamente recusado ou se faltou associar um core. Nenhuma ROM foi aberta por Zapia.

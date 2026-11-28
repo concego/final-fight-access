@@ -512,3 +512,10 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Anderson executou `Invoke-WebRequest` para baixar `test-retroarch-nci-version.ps1` no diretório local `C:\Users\aande\Documents\TI\programando\ff3`; a captura mostra retorno ao prompt sem erro após a linha de download.
 - As mensagens de ParserError que aparecem acima são de uma execução anterior do script/comando e não pertencem à linha do `Invoke-WebRequest`. A captura não mostra teste NCI bem-sucedido ainda.
 - Próximo passo: executar o arquivo local diretamente com uma chamada simples; interpretar a saída do script.
+
+
+### NCI loopback VERSION probe succeeded
+- Anderson executou o helper local `test-retroarch-nci-version.ps1` e a captura mostra saída `1.22.2`, correspondente à versão do RetroArch, sem erro na execução do helper.
+- **Confirmação:** NCI respondeu em `127.0.0.1:55355`; a regra inbound do Firewall não impediu a comunicação local por loopback. Isso não comprova bloqueio externo, apenas que a chamada local funcionou.
+- Os ParserErrors visíveis no topo da captura são de tentativas anteriores; a execução final do helper após o download respondeu normalmente.
+- Próximo experimento autorizado: consultar `GET_STATUS`, depois tentar uma leitura de 1 byte com `READ_CORE_MEMORY` no endereço candidato `7E0558` (referência publicada `7E055864`, ainda não validada no core/ROM do usuário). Sem escrita, cheat ou alteração de estado do jogo.

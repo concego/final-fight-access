@@ -563,3 +563,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Official libretro Memory Monitoring documentation lists Mesen-S among SNES cores supporting memory monitoring; the same SNES list includes older Snes9x variants but not the current mainline Snes9x core. The current mainline Snes9x core's library page does not list Memory Monitoring as a supported feature. These published lists suggest a separate-core experiment, but do not guarantee compatibility with this ROM or that RetroArch NCI will expose its memory map.
 - No core was changed and no additional software was installed. Ask Anderson before switching to/installing a different core. Proposed next step: investigate/try Mesen-S with the same local ROM, then run only a one-byte read through the existing read-only helper. Risks: core compatibility/state differences; avoid overwriting saves/states, and return to Snes9x if it does not load.
 - Source: https://docs.libretro.com/development/retroarch/network-control-interface/ and https://docs.libretro.com/guides/memorymonitoring/
+
+
+### Autorização para tentar Mesen-S como core alternativo
+- Anderson respondeu “Podemos” à proposta de tentar Mesen-S temporariamente para repetir uma leitura de apenas 1 byte.
+- Escopo: primeiro verificar sem alterações se o core já está instalado; se ausente, pedir confirmação/seguir apenas dentro do escopo autorizado antes de instalar. Não alterar ROM, saves ou estados; manter Snes9x como caminho conhecido e voltar a ele se Mesen-S não carregar. Qualquer leitura continuará somente via helper read-only e loopback.

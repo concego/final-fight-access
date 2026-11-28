@@ -417,3 +417,11 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - A hipótese do Anderson é válida: para um jogo conhecido e antigo, pode haver informação útil já pesquisada. Há evidência de ao menos alguns campos de RAM relacionados a vida, vidas, super e personagem, além de um debug oculto e uma edição de debug.
 - Nenhum desses endereços foi lido ou testado com a cópia local ou com o core Snes9x. Isso ainda não comprova disponibilidade via RetroArch NCI, significado exato para a revisão usada ou utilidade para acessibilidade em tempo real.
 - Próxima investigação, se aprovada: primeiro testar leitura não destrutiva de um endereço conhecido e observável e registrar core/versão, endereço, bytes e contexto do jogo; não escrever na memória nem ativar cheats nesta etapa.
+
+
+## 2026-11-28 — Início autorizado do teste de leitura de RAM via RetroArch NCI
+
+- Anderson autorizou tentar verificar se o RetroArch/Snes9x consegue ler um endereço de RAM conhecido de Final Fight 3.
+- O teste será somente de leitura; não escrever na memória, ativar cheats ou modificar a ROM.
+- Primeiro passo: inspecionar `retroarch.cfg` para ver se `network_cmd_enable` e a porta NCI já estão configurados. Nenhuma configuração foi alterada ainda.
+- Se NCI estiver desativada, explicar e propor a alteração mínima antes de pedir execução. Depois, testar conexão local e só então tentar ler um endereço de cheat publicado como pista, verificando limitações do mapa de memória do core.

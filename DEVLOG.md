@@ -480,3 +480,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Os ParserErrors vermelhos acima na captura pertencem à tentativa anterior de edição automática; a edição manual e ambas as consultas seguintes tiveram sucesso.
 - A regra de Firewall de entrada para bloquear UDP 55355 já foi criada em PowerShell elevado.
 - Próximo passo: reiniciar RetroArch para aplicar a NCI e, com Snes9x e Final Fight 3 carregados, testar comandos somente leitura por `127.0.0.1:55355`; nenhuma escrita de memória/cheat.
+
+
+### RetroArch reiniciado; conteúdo aberto; validar NCI local
+- Anderson confirmou em 2026-11-28 05:12 -03: “jogo aberto”, após reiniciar RetroArch com o lançador acessível.
+- A documentação oficial confirma `--command "COMMAND;HOST"` com host opcional e que `VERSION` retorna versão; os comandos são enviados por UDP e a resposta retorna ao emissor.
+- Próximo passo seguro: testar primeiro apenas resposta `VERSION` via host explícito `127.0.0.1`, sem consultar ou alterar memória. Se houver resposta, verificar `GET_STATUS` e então uma leitura curta de memória candidata via `READ_CORE_MEMORY`; nenhum comando de escrita.

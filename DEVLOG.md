@@ -473,3 +473,10 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### Edição manual da opção NCI salva, verificação pendente
 - Anderson informou que salvou no Notepad a edição de `network_cmd_enable`, mudando `false` para `true`.
 - O valor persistido ainda não foi verificado por leitura. Próximo passo: executar `Select-String` no arquivo e conferir a saída antes de reiniciar o RetroArch.
+
+
+### NCI habilitada e verificada no arquivo
+- A captura de Anderson mostra duas execuções bem-sucedidas de `Select-String` após salvar no Notepad: `network_cmd_enable = "true"` e `network_cmd_port = "55355"` (linhas 3076–3077).
+- Os ParserErrors vermelhos acima na captura pertencem à tentativa anterior de edição automática; a edição manual e ambas as consultas seguintes tiveram sucesso.
+- A regra de Firewall de entrada para bloquear UDP 55355 já foi criada em PowerShell elevado.
+- Próximo passo: reiniciar RetroArch para aplicar a NCI e, com Snes9x e Final Fight 3 carregados, testar comandos somente leitura por `127.0.0.1:55355`; nenhuma escrita de memória/cheat.

@@ -692,3 +692,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### 2026-11-28 — Additional log screenshot confirms Mesen2 and its per-core save paths
 - Anderson's 07:44 screenshot repeats filtered log output showing `Loading dynamic libretro core from: C:\RetroArch-Win64\cores\mesen2_libretro.dll`, `Mesen2 libretro core initialized`, and Final Fight 3 content load succeeded. It also shows Mesen2 redirected SRAM and state paths under `C:\RetroArch-Win64\saves\Mesen2\...` and `C:\RetroArch-Win64\states\Mesen2\...`, separate from prior Snes9x save/state directories.
 - The screenshot shows the log-filter command and does not show the delayed-focus status helper being run. The helper download/execution status is therefore not yet confirmed. Continue with the delayed GET_STATUS-only test; no memory read yet.
+
+
+### 2026-11-28 07:45 -03 — Unexpected RetroArch closure during MesenCE/NCI diagnostics
+- Anderson reported RetroArch has now closed for an unknown reason. Do not infer it was caused by the delayed-focus status helper; the user had not confirmed running that helper, and no cause is known yet.
+- No RAM read was performed in the MesenCE session. Preserve the current launch log at `C:\Users\aande\Documents\TI\programando\ff3\retroarch-mesen-test.log`; inspect its last lines before relaunching or changing configuration.

@@ -391,3 +391,15 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Isso não é simplesmente um `.cfg` nem uma camada genérica do RetroArch. A vantagem potencial é poder integrar com estado e eventos do port, mas essa integração depende de APIs/hooks específicos.
 - PSXRecomp trata o ISA/processador PS1 MIPS e não é diretamente reutilizável para Final Fight 3 de SNES. Um port/recompilador de SNES seria uma rota técnica diferente e de escopo maior, sem decisão tomada.
 - A base RetroArch/Snes9x permanece validada; esta pesquisa não altera a direção atualmente acordada. Prism segue candidato de saída de fala e o método de obter dados do jogo segue pendente.
+
+
+## 2026-11-28 — Scripting e interface de controle do RetroArch
+
+### Fontes consultadas
+- Documentação oficial da [Network Control Interface](https://docs.libretro.com/development/retroarch/network-control-interface/): interface UDP para controlar uma instância em execução; documenta comandos de status, navegação/controles e `READ_CORE_MEMORY`/`WRITE_CORE_MEMORY`, que dependem do mapa de memória do core.
+- Issue oficial [Lua Scripting Support #6454](https://github.com/libretro/RetroArch/issues/6454): permanece aberta (verificado via GitHub API em 2026-11-28), portanto scripting Lua integrado não deve ser tratado como recurso pronto e estável do frontend. Há progresso experimental/discussão, mas não é a mesma coisa que suporte oficial consolidado.
+
+### Conclusão para o projeto
+- RetroArch permite interação por scripts/programas externos via NCI, mas isso é uma interface UDP de comandos, não scripting geral embutido executado a cada frame.
+- Pode ser uma ponte para um helper consultar estado e falar via Prism. A utilidade depende de o Snes9x expor mapa de memória/endereço do jogo; isso ainda não foi testado.
+- Nenhuma configuração NCI foi ativada, nenhum helper foi criado e nenhum acesso à memória do jogo foi testado nesta etapa.

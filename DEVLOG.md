@@ -573,3 +573,10 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### Verificação inicial do Mesen-S não encontrou arquivo correspondente
 - Anderson executou busca por arquivos `*mesen*` em `C:\RetroArch-Win64\cores` com `-ErrorAction SilentlyContinue`; não houve resultado.
 - Como erros foram suprimidos, isto indica apenas que não apareceu arquivo correspondente; ainda não confirma se a pasta existe. Próximo passo: verificar `Test-Path` da pasta sem alterações.
+
+
+### Correction before installing a core: original Mesen-S is archived; recommend current MesenCE only after approval
+- Official `SourMesen/Mesen-S` GitHub page says it is an archived 0.4.0 version, development stopped in 2020, it was merged into Mesen, and using Mesen-S is not recommended because of stability/accuracy issues. Thus the earlier proposal to install old Mesen-S based on the Libretro Memory Monitoring list was stale/incomplete; do not download/install that archived build.
+- Current official Libretro docs identify the replacement as **MesenCE** (repo `libretro/MesenCE`; docs page still calls the core “Mesen2”), a maintained multi-system Libretro core with SNES support. The page provides supported extensions/features but does not establish that the NCI `READ_CORE_RAM` path will work for Final Fight 3, nor does the memory-monitoring list conclusively confirm this newer core.
+- The user authorized a temporary Mesen-S test, but installing a different core is a change in approach. No core was downloaded/installed and no settings changed. Ask Anderson whether to pivot to MesenCE, clearly stating memory access is unconfirmed and the same one-byte read-only NCI test will be attempted only if approved.
+- Sources: https://github.com/SourMesen/Mesen-S ; https://github.com/libretro/MesenCE ; https://docs.libretro.com/library/mesen2/ ; https://docs.libretro.com/guides/memorymonitoring/

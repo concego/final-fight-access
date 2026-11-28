@@ -589,3 +589,10 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Inspected one buildbot ZIP in the assistant workspace: it contained only `mesen2_libretro.dll` (9,920,022 bytes); ZIP integrity test passed and file begins with Windows PE magic MZ. ZIP SHA-256 `eba4893951e6cade3c33f1f1d29e9d2d113780b77a071d708351cb427bf91694`; DLL SHA-256 `0a91e25857f22fa4b1f3ad285c26fb0b0c2b8b68b3514ec3a77e2d73b4cb5ab3`. This is a mutable nightly URL, so compare local hash rather than assuming it is identical. Integrity inspection is not proof of runtime functionality.
 - `unzip` was unavailable in the assistant environment; Python zipfile inspection succeeded instead. Nothing has been downloaded or installed on Anderson's PC yet.
 - References: https://docs.libretro.com/guides/download-cores/ ; https://buildbot.libretro.com/nightly/windows/x86_64/latest/
+
+
+### 2026-11-28 — MesenCE DLL downloaded and verified locally
+- Anderson downloaded the official Windows x86_64 buildbot ZIP into Downloads and extracted it to `C:\Users\aande\Documents\TI\programando\ff3\mesen`. The ZIP remained in Downloads.
+- User-provided screenshot showed ZIP SHA-256 `EBA4893951E6CADE3C33F1F1D29E9D2D113780B77A071D708351CB427BF91694`, matching the package hash independently inspected in the assistant workspace.
+- User-provided screenshot showed `mesen2_libretro.dll` at 9,920,022 bytes and SHA-256 `0A91E25857F22FA4B1F3AD285C26FB0B0C2B8B68B3514EC3A77E2D73B4CB5AB3`, matching the DLL independently extracted and checked. Other existing NCI scripts were present in that folder; preserve them.
+- Next step: copy only the verified DLL to `C:\RetroArch-Win64\cores`; then load it with the existing Final Fight 3 ROM and repeat the authorized read-only one-byte NCI test. Do not replace or remove Snes9x.

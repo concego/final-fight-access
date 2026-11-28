@@ -660,3 +660,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### 2026-11-28 — Verbose MesenCE launch log confirms ROM load success
 - Anderson launched RetroArch with `--accessibility --verbose --log-file`, explicit `mesen2_libretro.dll`, and the known Final Fight 3 ROM. Screenshot of the console shows libretro processing the exact ROM path, extension `.sfc`, and `LoadRom returned: success`. This confirms ROM load succeeded, but the visible excerpt does not yet identify the active core name or show NCI binding.
 - Next: check UDP endpoint 55355 while this instance is open. No NCI command or memory read in that check.
+
+
+### 2026-11-28 — NCI UDP endpoint present under verbose MesenCE launch
+- After launching RetroArch with verbose logging, Anderson's screenshot shows `Get-NetUDPEndpoint -LocalPort 55355` returned `LocalAddress 0.0.0.0`, `LocalPort 55355`, `OwningProcess 8244`. This differs from the earlier empty endpoint result while the earlier instance had likely been closed.
+- UDP NCI is bound to all IPv4 interfaces, consistent with the previously documented risk; the pre-existing Windows inbound UDP 55355 block rule was created for this reason. Do not disable/remove the rule. Continue only via `127.0.0.1` and verify the PID 8244 executable before status request. No memory read has occurred.

@@ -173,3 +173,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### Download do instalador confirmado pelo usuário
 - Anderson informou que baixou o instalador do RetroArch.
 - O arquivo ainda não foi conferido pelo PowerShell nem executado; a próxima verificação orientada é conferir existência e tamanho em Downloads antes de iniciar instalação.
+
+
+### Instalação do RetroArch confirmada pelo usuário
+- Anderson informou que o RetroArch foi baixado e instalado.
+- Ainda não foi confirmado por comando o caminho instalado nem houve teste de inicialização, carregamento de core/conteúdo ou acessibilidade com NVDA.
+- Próximo passo: consultar a entrada de desinstalação do Windows para localizar o programa sem presumir diretório.

@@ -486,3 +486,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Anderson confirmou em 2026-11-28 05:12 -03: “jogo aberto”, após reiniciar RetroArch com o lançador acessível.
 - A documentação oficial confirma `--command "COMMAND;HOST"` com host opcional e que `VERSION` retorna versão; os comandos são enviados por UDP e a resposta retorna ao emissor.
 - Próximo passo seguro: testar primeiro apenas resposta `VERSION` via host explícito `127.0.0.1`, sem consultar ou alterar memória. Se houver resposta, verificar `GET_STATUS` e então uma leitura curta de memória candidata via `READ_CORE_MEMORY`; nenhum comando de escrita.
+
+
+### Primeira chamada NCI pela opção `--command`: sem saída exibida
+- Anderson executou `& 'C:\RetroArch-Win64\retroarch.exe' --command 'VERSION;127.0.0.1'` enquanto o jogo estava aberto. A captura mostra que o comando retornou ao prompt sem imprimir resposta nem erro; erros de Parser anteriores no topo são saída antiga, anteriores à consulta.
+- O formato `VERSION;127.0.0.1` está conforme documentação, mas a chamada CLI sozinha não mostra uma resposta visível no console, então o teste é inconclusivo: não prova que NCI recebeu nem que falhou.
+- Próximo teste: abrir um socket UDP de retorno no PowerShell, enviar `VERSION` explicitamente para 127.0.0.1:55355 e imprimir a resposta recebida; só depois avançar para leitura de memória.

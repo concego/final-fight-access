@@ -377,3 +377,17 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Consultado o repositório oficial [ethindp/prism](https://github.com/ethindp/prism): apresenta-se como uma API unificada de abstração para fala/leitores de tela, com API C e C++ e seleção de backend disponível; requer Windows 10+ no Windows e usa C++23 no projeto nativo.
 - Distinção anotada: Prism fala mensagens fornecidas pelo mod, mas não reconhece nem interpreta sozinho a imagem ou o estado do jogo. É preciso definir primeiro como obter dados de Final Fight 3 e como a camada correspondente chamará Prism.
 - Registrado como candidato em discussão, sem aprovação, instalação, build ou teste.
+
+
+## 2026-11-28 — Análise de Tekken 3 Access como referência arquitetural
+
+### Repositórios consultados
+- [BlindChallengerX/Tekken3-Access](https://github.com/BlindChallengerX/Tekken3-Access): README de usuário, instalação e documentação completa do mod. Apresenta o mod como suporte de leitor de tela para o port Tekken3-PC; informa `T3Access.dll`, `prism.dll`, launcher próprio e fala via Prism para NVDA/outros leitores ou voz do Windows.
+- [Muqaddas12/Tekken3-PC](https://github.com/Muqaddas12/Tekken3-PC): README descreve port Windows x86-64 sem emulador convencional, recompilando estaticamente instruções MIPS R3000A de PS1 com PSXRecomp. Requer uma imagem própria do jogo para extrair assets a arquivos de dados soltos; o repositório apresenta um executável distribuído.
+- A árvore pública do repositório Tekken3-Access contém documentação de usuário/instalação, sem fontes visíveis; assim, não se verificou o mecanismo interno de integração do mod ou os hooks usados.
+
+### Conclusão para comparação
+- O usuário descreveu corretamente a execução do Tekken como independente de um emulador genérico: é um port nativo recompilado para Windows. O mod de acessibilidade é uma camada separada em cima desse port, usando Prism para fala e sinais sonoros adicionais.
+- Isso não é simplesmente um `.cfg` nem uma camada genérica do RetroArch. A vantagem potencial é poder integrar com estado e eventos do port, mas essa integração depende de APIs/hooks específicos.
+- PSXRecomp trata o ISA/processador PS1 MIPS e não é diretamente reutilizável para Final Fight 3 de SNES. Um port/recompilador de SNES seria uma rota técnica diferente e de escopo maior, sem decisão tomada.
+- A base RetroArch/Snes9x permanece validada; esta pesquisa não altera a direção atualmente acordada. Prism segue candidato de saída de fala e o método de obter dados do jogo segue pendente.

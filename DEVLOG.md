@@ -299,3 +299,11 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - A fala funcionou com esse argumento, conforme validação anterior de Anderson.
 - Persistir a opção no arquivo fica adiado; não é requisito para prosseguir com a avaliação do emulador nesta etapa. O arquivo segue sem alteração confirmada.
 - Para retomar uma sessão acessível, usar o mesmo comando já testado; não repetir os comandos de escrita com ParserError.
+
+
+### Estado do menu acessível do RetroArch — captura do usuário
+- A captura mostra RetroArch 1.22.2 em português, no menu principal Ozone, iniciado com acessibilidade.
+- O item atualmente selecionado no painel de ações é `Sair`; a barra inferior mostra `1.22.2 - Sem núcleo`.
+- A descrição do item `Sair` indica: `"Salvar configuração ao sair" está ativado.`
+- Isso confirma que a opção geral de salvar configurações ao sair está ativa nesta sessão. Não confirma, por si só, que `accessibility_enable` esteja salvo como verdadeiro nem que a fala persista após fechar/reabrir.
+- O usuário já havia relatado que a tentativa anterior com setas o levou a outra configuração e o programa foi fechado. Não presumir direção/teclas sem confirmação pelo feedback falado da interface.

@@ -449,3 +449,11 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - A captura enviada por Anderson mostra a regra `Final Fight Access - Bloquear NCI UDP 55355` ativa (`Enabled: True`), perfil `Any`, direção `Inbound`, ação `Block`; o PowerShell informa que a regra foi analisada com êxito.
 - O primeiro comando foi negado por falta de privilégios; Anderson o repetiu em um PowerShell elevado e a criação funcionou. O comando original não foi alterado nem repetido com variação.
 - A NCI continua desativada. Próximo passo autorizado: alterar somente `network_cmd_enable = "false"` para `true`; em seguida, reiniciar o RetroArch com o lançador e testar NCI apenas por loopback/localhost. Ainda não sabemos se o firewall bloqueará também esse acesso local.
+
+
+### Falha repetida ao habilitar NCI — ParserError por escapes no comando fornecido
+- **Comando tentado:** substituição de `network_cmd_enable = "false"` por `true` em PowerShell usando chamadas .NET/condicional.
+- **Resultado na captura:** `ParserError`, entre outros, “Expressão ausente após operador unário '-not'”, token `\` inesperado, parênteses ausentes e argumento ausente. A linha de comando exibida contém barras invertidas antes dos parênteses, por exemplo `\(\$c.Contains(\$a)\)`.
+- **Conclusão:** comando de edição não executou; `retroarch.cfg` não foi alterado por ele. Essa é outra repetição da falha já conhecida com escapes de parênteses. A causa é o texto de comando enviado por mim, não o usuário, que o copiou como fornecido.
+- **Erro de processo:** apesar do histórico documentado, foi enviada novamente uma linha dependente de parênteses. Não repetir comandos PowerShell com parênteses para editar esse arquivo neste fluxo.
+- **Próxima rota:** abrir o arquivo com Notepad por um comando simples sem parênteses; orientar uma mudança manual da única opção, salvar, e depois verificar por `Select-String`. NCI segue desativada até confirmação da edição.

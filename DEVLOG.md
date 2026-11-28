@@ -209,3 +209,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - O procedimento não funcionou neste ambiente e não deve ser repetido sem mudança concreta. O guia oficial reconhece que versões recentes usam Ozone por padrão, enquanto sua navegação descrita pressupõe XMB; a sequência não foi confirmada para esta interface/instalação.
 - Fonte alternativa consultada: um guia da comunidade para usuários cegos descreve iniciar `retroarch.exe` com o argumento `--accessibility`. Usaremos esse método como próxima tentativa, sem afirmar ainda que foi testado na versão instalada.
 - O comando seguinte deve fechar a instância atualmente aberta de RetroArch; depois, em passo separado, iniciar o executável com a opção de acessibilidade. Nenhuma alteração de configuração foi salva até aqui.
+
+
+### Correção do procedimento de fechamento da janela
+- Anderson apontou que bastava usar `Alt+F4` para fechar o RetroArch. A sugestão anterior de `Stop-Process` foi desnecessária; preferir o atalho normal da janela quando o programa responde.
+- Não há confirmação de que `Stop-Process` tenha sido executado.
+- Próximo passo previsto: abrir o RetroArch com `--accessibility` pela CLI, conforme a alternativa documentada, e observar se a fala é iniciada.

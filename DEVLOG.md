@@ -611,3 +611,5 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### 2026-11-28 — MesenCE launch confirmed; verify NCI status before read
 - Anderson launched the ROM with the MesenCE DLL and `--accessibility` and confirmed it opened normally at 07:09 -03.
 - Next action is a standalone loopback `GET_STATUS` only. Do not run the older generic memory script yet: it would automatically attempt the byte read on any loaded core before verifying the returned core identifier. Read only after status confirms MesenCE and Final Fight 3.
+
+- Added and statically reviewed `tools/test-retroarch-nci-status.ps1` in commit `abcfbfd7e6705da7696e0defa2bfa4218ce3abc7`. It sends only `GET_STATUS` to loopback; no RAM reads/writes, cheats or input commands.

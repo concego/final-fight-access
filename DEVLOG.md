@@ -315,3 +315,10 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - **Correção de diagnóstico:** o indicador `Salvar configuração ao sair` apenas confirma a opção geral de salvar alterações de configuração; não comprova que `accessibility_enable` tenha sido habilitado ou persistido. A recomendação de que sair pelo menu salvaria e resolveria a fala estava errada.
 - **Estado:** edição do arquivo de configuração permanece sem sucesso; `accessibility_enable` não foi confirmado como `true`. O método por argumento `--accessibility` continua sendo o único validado.
 - **Evitar repetição:** não repetir a sequência de fechar e abrir normalmente esperando que a fala persista, nem inferir persistência apenas pelo rótulo de salvamento. Próximo retorno à sessão acessível deve usar o argumento já testado; qualquer configuração persistente deve ser identificada e validada separadamente antes de orientar ação.
+
+
+## 2026-11-28 — Proposta de lançador `.bat`
+
+- Anderson sugeriu criar um `.bat` para abrir o RetroArch com `--accessibility` em cada sessão.
+- A proposta evita redigitar o comando e contorna a falta de persistência sem modificar o arquivo de configuração.
+- Registrada no brainstorming como proposta, não como decisão aprovada. Nenhum `.bat` foi criado; local e formato de uso permanecem pendentes.

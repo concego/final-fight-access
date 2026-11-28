@@ -243,3 +243,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - A captura do PowerShell mostra `C:\RetroArch-Win64\retroarch.cfg:1:accessibility_enable = "false"`.
 - Isso explica por que a acessibilidade não permaneceu ativa após fechar o programa.
 - Próximo procedimento: criar um backup do arquivo antes de alterar somente esse valor para `true`; fazer e conferir uma etapa por vez. O RetroArch estava fechado após a tentativa anterior, segundo o relato do usuário.
+
+
+### Backup do arquivo de configuração dispensado pelo usuário
+- Anderson indicou que não é necessário criar uma cópia de `retroarch.cfg`; se houver problema, prefere reinstalar o RetroArch.
+- O comando de cópia proposto não foi executado segundo o relato recebido. Não insistir em backup para esta alteração simples.
+- Próximo passo autorizado pelo contexto da tarefa: alterar somente `accessibility_enable = "false"` para `accessibility_enable = "true"`, com verificação de que há exatamente uma linha correspondente.

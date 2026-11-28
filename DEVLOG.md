@@ -457,3 +457,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - **Conclusão:** comando de edição não executou; `retroarch.cfg` não foi alterado por ele. Essa é outra repetição da falha já conhecida com escapes de parênteses. A causa é o texto de comando enviado por mim, não o usuário, que o copiou como fornecido.
 - **Erro de processo:** apesar do histórico documentado, foi enviada novamente uma linha dependente de parênteses. Não repetir comandos PowerShell com parênteses para editar esse arquivo neste fluxo.
 - **Próxima rota:** abrir o arquivo com Notepad por um comando simples sem parênteses; orientar uma mudança manual da única opção, salvar, e depois verificar por `Select-String`. NCI segue desativada até confirmação da edição.
+
+
+### Arquivo aberto no Notepad para edição manual controlada
+- Anderson informou que abriu `C:\RetroArch-Win64\retroarch.cfg` e enviou uma captura porque o arquivo é grande demais para colar integralmente no chat.
+- A captura mostra o início do arquivo, com `accessibility_enable = "false"`; ela não mostra a linha `network_cmd_enable` nem qualquer alteração feita.
+- Próximo passo: usar a busca do Notepad para localizar somente `network_cmd_enable` e confirmar a linha antes de editar; não solicitar colagem do arquivo inteiro.

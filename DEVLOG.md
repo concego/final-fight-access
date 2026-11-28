@@ -292,3 +292,10 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Corrijo o registro anterior: não há evidência de que Anderson tenha alterado o texto, e não devo atribuir a ele nem à cópia a introdução das barras invertidas. A captura mostra o texto que chegou ao PowerShell; a causa de ele conter escapes indevidos não foi determinada.
 - A responsabilidade pelas tentativas repetidas e pelos comandos inadequados é minha: eu deveria ter validado cuidadosamente a sintaxe e analisado a primeira falha antes de enviar outra tentativa.
 - O arquivo de configuração continua sem alteração confirmada. Nenhum novo comando será solicitado nesta etapa. Antes de retomar, revisar a mensagem efetivamente entregue e determinar como evitar novos escapes; então explicar o procedimento e fornecer um único comando PowerShell validado, se Anderson quiser continuar.
+
+
+### Caminho provisório para continuar sem editar a configuração
+- Para não bloquear o trabalho nas falhas repetidas de edição de `retroarch.cfg`, fica registrado como alternativa usar o método já confirmado manualmente: iniciar `C:\RetroArch-Win64\retroarch.exe` com `--accessibility` em cada sessão de teste.
+- A fala funcionou com esse argumento, conforme validação anterior de Anderson.
+- Persistir a opção no arquivo fica adiado; não é requisito para prosseguir com a avaliação do emulador nesta etapa. O arquivo segue sem alteração confirmada.
+- Para retomar uma sessão acessível, usar o mesmo comando já testado; não repetir os comandos de escrita com ParserError.

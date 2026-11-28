@@ -110,3 +110,13 @@ Anderson indicou que podemos tentar o RetroArch. Fica acordado usá-lo como **pr
 - **Estado:** aprovado por Anderson em 2026-11-28.
 - Guardar o arquivo `.bat` na pasta local do projeto `C:\Users\aande\Documents\TI\programando\ff3`, não na Área de Trabalho nem no repositório público.
 - O único propósito do lançador é abrir `C:\RetroArch-Win64\retroarch.exe` com o argumento `--accessibility`; não editar configuração, carregar conteúdo ou realizar outras ações.
+
+
+## Possibilidade de tecnologia de fala: Prism
+
+- **Estado:** proposta em discussão; não selecionada nem integrada.
+- Anderson sugeriu inicialmente o Prism como tecnologia para fazer o leitor falar.
+- O projeto [ethindp/prism](https://github.com/ethindp/prism) se descreve como uma camada de abstração de fala/leitor de tela que oferece uma API unificada e escolhe um backend disponível, como o leitor de tela ativo ou um mecanismo de fala. O repositório documenta uma API C e C++; exige Windows 10 ou posterior no Windows e usa C++23 para o projeto nativo.
+- **Distinção essencial:** Prism pode falar uma mensagem que o mod lhe enviar; ele não descobre sozinho a cena, lê o framebuffer ou entende o estado de Final Fight 3. O projeto ainda precisa obter/interpretar as informações do jogo e encaminhar mensagens ao Prism.
+- **Questões técnicas abertas:** qual parte do mod enviaria texto ao Prism? A camada de implementação será nativa em C/C++ ou terá de integrar-se a outro ambiente? O uso via processo auxiliar/IPC seria necessário se a integração for em Lua? Há binding estável que sirva à arquitetura escolhida? Quais backends funcionam de fato no Windows com NVDA e qual mecanismo será usado sem leitor ativo? Como testar interrupção, fila e repetição de fala durante ação rápida?
+- **Leitura inicial:** Prism é um candidato coerente para abstrair saída de fala em uma camada nativa, mas a integração depende da arquitetura do mod. Não é uma decisão de tecnologia, nem foi testado neste projeto.

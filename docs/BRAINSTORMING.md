@@ -101,5 +101,12 @@ Anderson indicou que podemos tentar o RetroArch. Fica acordado usá-lo como **pr
 - **Possibilidade:** criar um pequeno arquivo `.bat` que inicie `C:\RetroArch-Win64\retroarch.exe` com `--accessibility`, evitando redigitar o comando no PowerShell.
 - **Benefício esperado:** abertura repetível com fala, sem editar `retroarch.cfg` nem depender da configuração persistente que falhou.
 - **Limites:** não salva a configuração e não ativa acessibilidade ao iniciar o RetroArch por outros atalhos; só automatiza a abertura por esse lançador.
-- **Pontos a decidir:** onde guardar o `.bat` (atalho pessoal fora do repositório ou arquivo documentado no projeto), qual o nome e se deve abrir console ou iniciar o RetroArch diretamente.
+- **Pontos já decididos:** local na pasta do projeto e função única de iniciar o RetroArch com acessibilidade.
 - **Avaliação:** executar o lançador e confirmar que a interface fala; fechar e abrir novamente usando o mesmo `.bat` para verificar repetibilidade.
+
+
+#### Decisão do lançador local
+
+- **Estado:** aprovado por Anderson em 2026-11-28.
+- Guardar o arquivo `.bat` na pasta local do projeto `C:\Users\aande\Documents\TI\programando\ff3`, não na Área de Trabalho nem no repositório público.
+- O único propósito do lançador é abrir `C:\RetroArch-Win64\retroarch.exe` com o argumento `--accessibility`; não editar configuração, carregar conteúdo ou realizar outras ações.

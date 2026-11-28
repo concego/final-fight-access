@@ -463,3 +463,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Anderson informou que abriu `C:\RetroArch-Win64\retroarch.cfg` e enviou uma captura porque o arquivo é grande demais para colar integralmente no chat.
 - A captura mostra o início do arquivo, com `accessibility_enable = "false"`; ela não mostra a linha `network_cmd_enable` nem qualquer alteração feita.
 - Próximo passo: usar a busca do Notepad para localizar somente `network_cmd_enable` e confirmar a linha antes de editar; não solicitar colagem do arquivo inteiro.
+
+
+### Linha NCI localizada no Notepad
+- Anderson usou a busca do Notepad e confirmou a linha exata `network_cmd_enable = "false"`.
+- Nenhuma mudança foi feita ainda; orientação seguinte é editar somente `false` para `true`, salvar o arquivo e depois verificar pelo PowerShell.

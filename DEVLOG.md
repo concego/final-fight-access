@@ -249,3 +249,11 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Anderson indicou que não é necessário criar uma cópia de `retroarch.cfg`; se houver problema, prefere reinstalar o RetroArch.
 - O comando de cópia proposto não foi executado segundo o relato recebido. Não insistir em backup para esta alteração simples.
 - Próximo passo autorizado pelo contexto da tarefa: alterar somente `accessibility_enable = "false"` para `accessibility_enable = "true"`, com verificação de que há exatamente uma linha correspondente.
+
+
+### Falha de sintaxe no comando para alterar accessibility_enable
+- **Comando/procedimento:** comando PowerShell de uma linha que tentava usar regex e expressões escapadas para trocar `accessibility_enable` de `false` para `true`.
+- **Resultado observado na captura:** erros `ParserError`, incluindo token `)` inesperado, argumento ausente e parênteses de fechamento ausentes.
+- **Conclusão:** a sintaxe e o escaping do comando fornecido estavam incorretos para PowerShell; a alteração não foi aplicada. Não repetir esse comando.
+- **Correção planejada:** usar um padrão regex em string literal com aspas simples, conferir exatamente uma correspondência antes de escrever e substituir o texto da linha identificada; não usar escaping de aspas duplas como se fosse sintaxe de outra shell.
+- **Estado do arquivo:** permanece sem alteração confirmada; verificar resultado depois do novo comando.

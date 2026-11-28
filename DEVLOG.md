@@ -443,3 +443,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### Autorização para proteger a porta NCI no Firewall do Windows
 - Anderson autorizou criar uma regra do Firewall do Windows para bloquear conexões UDP recebidas na porta 55355 antes de ativar a interface NCI.
 - A regra ainda não foi criada. O próximo passo é fornecer um único comando PowerShell; depois conferir que foi aplicada e testar o acesso local/loopback antes de ativar a NCI.
+
+
+### Regra de Firewall criada com êxito
+- A captura enviada por Anderson mostra a regra `Final Fight Access - Bloquear NCI UDP 55355` ativa (`Enabled: True`), perfil `Any`, direção `Inbound`, ação `Block`; o PowerShell informa que a regra foi analisada com êxito.
+- O primeiro comando foi negado por falta de privilégios; Anderson o repetiu em um PowerShell elevado e a criação funcionou. O comando original não foi alterado nem repetido com variação.
+- A NCI continua desativada. Próximo passo autorizado: alterar somente `network_cmd_enable = "false"` para `true`; em seguida, reiniciar o RetroArch com o lançador e testar NCI apenas por loopback/localhost. Ainda não sabemos se o firewall bloqueará também esse acesso local.

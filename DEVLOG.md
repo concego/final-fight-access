@@ -499,3 +499,10 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - **Observed:** screenshot shows multiple `ParserError`s, including `Argumento ausente na lista de parâmetros`, missing closing `)`, unexpected `\` tokens, and `MissingEndParenthesisInExpression`. The displayed command has backslashes before parentheses and tokens.
 - **Result:** no UDP request or response; NCI operational status remains untested. This is the same command-transport/escaping failure already observed. The user copied the supplied command; responsibility is mine.
 - **Process correction:** do not send another inline PowerShell one-liner with parentheses. The next route should be a small inspectable `.ps1` helper file with a simple `-File` invocation, after explicit approval to add that harness file, or another method that avoids inline parenthesis escaping.
+
+
+### Harness script added: loopback-only NCI VERSION probe
+- Anderson explicitly authorized adding a small test helper to the repository after the inline PowerShell UDP probe failed at parse time.
+- Added `tools/test-retroarch-nci-version.ps1` in commit `ab6b3a8401c36c250058418514502927d1932bc3`. The script sends only `VERSION` to `127.0.0.1:55355`, waits up to 3 seconds for a UDP response, prints the response or a timeout/socket message, and closes the client. It contains no `READ_CORE_*`/`WRITE_CORE_*` commands and no game control.
+- Static inspection verified target loopback and absence of memory commands. It has not been executed by Anderson yet; no NCI response is confirmed.
+- Next: get the helper into the local project checkout and run it via `-File` or direct script invocation; one PowerShell command at a time.

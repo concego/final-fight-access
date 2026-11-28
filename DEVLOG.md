@@ -347,3 +347,10 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - A documentação oficial do core Snes9x lista `.sfc` entre as extensões suportadas, junto com `.smc`, `.swc`, `.fig`, `.bs` e `.st`: https://docs.libretro.com/library/snes9x/
 - Portanto, `.sfc` é uma extensão compatível; o nome `Final Fight 3 (USA).sfc` não demonstra por si só uma incompatibilidade. O RetroArch precisa de um core carregado; a hipótese a verificar é se o core Snes9x está instalado/selecionado ou qual mensagem foi anunciada ao tentar abrir o arquivo.
 - Ainda não foi confirmado se o core está instalado, nem se o arquivo foi efetivamente recusado ou se faltou associar um core. Nenhuma ROM foi aberta por Zapia.
+
+
+### Hipótese: core Snes9x ausente e filtro de conteúdo
+- Anderson observou que o filtro de arquivos do RetroArch não mostra `Final Fight 3 (USA).sfc` e sugeriu instalar o módulo/core de SNES.
+- A documentação oficial confirma que o RetroArch precisa de cores para executar conteúdo e instrui instalá-los em Online Updater > Core Downloader; a documentação do core Snes9x lista `.sfc` como extensão suportada.
+- Isso torna a instalação do Snes9x o próximo teste mais direto. Ainda não foi confirmado se o core está ausente, e não houve tentativa de carregamento após instalar o core.
+- Nenhuma configuração ou arquivo do jogo foi alterado nesta etapa.

@@ -655,3 +655,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### User clarification — RetroArch may actually have been closed during open-window scan
 - Anderson reconsidered the earlier process check and said he likely did close RetroArch while scanning what was open. Treat the process as closed at the time of that check; prior correction is superseded on this point. The foreground-pause behavior is also true in normal use, but does not explain the no-process result in this instance.
 - Next authorized diagnostic step: relaunch once with verbose logging to a project-folder log, accessibility enabled, explicit MesenCE core and the same ROM path. No memory access in this step.
+
+
+### 2026-11-28 — Verbose MesenCE launch log confirms ROM load success
+- Anderson launched RetroArch with `--accessibility --verbose --log-file`, explicit `mesen2_libretro.dll`, and the known Final Fight 3 ROM. Screenshot of the console shows libretro processing the exact ROM path, extension `.sfc`, and `LoadRom returned: success`. This confirms ROM load succeeded, but the visible excerpt does not yet identify the active core name or show NCI binding.
+- Next: check UDP endpoint 55355 while this instance is open. No NCI command or memory read in that check.

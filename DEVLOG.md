@@ -403,3 +403,17 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - RetroArch permite interação por scripts/programas externos via NCI, mas isso é uma interface UDP de comandos, não scripting geral embutido executado a cada frame.
 - Pode ser uma ponte para um helper consultar estado e falar via Prism. A utilidade depende de o Snes9x expor mapa de memória/endereço do jogo; isso ainda não foi testado.
 - Nenhuma configuração NCI foi ativada, nenhum helper foi criado e nenhum acesso à memória do jogo foi testado nesta etapa.
+
+
+## 2026-11-28 — Pistas públicas de endereços de RAM/debug encontradas
+
+### Fontes consultadas
+- [Almar's Guides — Pro Action Replay Codes](https://almarsguides.com/retro/walkthroughs/snes/games/finalfight3/proactionreplay/) lista códigos para Final Fight 3 USA com endereços como `7E0558` (vida), `7E0515` (vidas), `7E0521` (invencibilidade), `7E0516` (super) e `7E1F15` (personagem). São códigos de cheat publicados, úteis como pistas de variáveis em RAM, mas não mapa técnico completo.
+- [GameHacking.org — Final Fight 3 USA Beta](https://gamehacking.org/game/42913) declara que a beta usa os mesmos endereços de memória da versão final. Evidência comunitária ainda sujeita a validação.
+- [TCRF](https://tcrf.net/Final_Fight_3_(SNES)) aparece nos resultados da busca com uma referência a debug oculto usando RAM `1FE9 = 31` ou ROM `FFA0`, mais Select no momento indicado. A página bloqueou fetch automatizado; o dado vem do trecho exibido pelo motor de busca e precisa confirmação independente.
+- [Final Fight 3: Debug Edition](https://www.romhacking.net/hacks/9225/) documenta acesso facilitado a recursos de debug para ROM USA e informa base No-Intro SHA-1 `09D542FBB06DCAFEC26602BDC626BCDAF56B23CB`, CRC32 `A916E708`. O patch evidencia conhecimento de rotinas internas, mas não publica mapa completo de RAM.
+
+### Avaliação
+- A hipótese do Anderson é válida: para um jogo conhecido e antigo, pode haver informação útil já pesquisada. Há evidência de ao menos alguns campos de RAM relacionados a vida, vidas, super e personagem, além de um debug oculto e uma edição de debug.
+- Nenhum desses endereços foi lido ou testado com a cópia local ou com o core Snes9x. Isso ainda não comprova disponibilidade via RetroArch NCI, significado exato para a revisão usada ou utilidade para acessibilidade em tempo real.
+- Próxima investigação, se aprovada: primeiro testar leitura não destrutiva de um endereço conhecido e observável e registrar core/versão, endereço, bytes e contexto do jogo; não escrever na memória nem ativar cheats nesta etapa.

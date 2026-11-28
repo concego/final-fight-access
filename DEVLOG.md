@@ -619,3 +619,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Anderson ran the reviewed status-only helper; screenshot shows `Sem resposta do RetroArch em 127.0.0.1:55355 dentro de 3 segundos.` No memory request was sent.
 - Screenshot also shows the earlier inline status command's ParserErrors; these are the already documented assistant syntax error and did not run.
 - A GET_STATUS timeout does not show whether MesenCE loaded or whether NCI is responsive. Next diagnostic: use the previously successful VERSION-only helper against the same loopback port. If VERSION responds, investigate GET_STATUS-specific behavior; if it times out too, NCI listener/configuration likely differs in this launch. Do not attempt RAM read until status/core can be verified.
+
+
+### 2026-11-28 — VERSION helper path was not found
+- After GET_STATUS timed out, Anderson attempted the existing VERSION helper at `C:\Users\aande\Documents\TI\programando\ff3\test-retroarch-nci-version.ps1`; PowerShell returned `CommandNotFoundException` stating the term/path was not recognized. Thus VERSION was not sent and NCI responsiveness remains undetermined.
+- Do not repeat the invocation or infer the file was deleted; first list matching script names and full paths in the project folder, then use the exact actual path. Status timeout also remains a real recorded result; no RAM read occurred.

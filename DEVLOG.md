@@ -307,3 +307,11 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - A descrição do item `Sair` indica: `"Salvar configuração ao sair" está ativado.`
 - Isso confirma que a opção geral de salvar configurações ao sair está ativa nesta sessão. Não confirma, por si só, que `accessibility_enable` esteja salvo como verdadeiro nem que a fala persista após fechar/reabrir.
 - O usuário já havia relatado que a tentativa anterior com setas o levou a outra configuração e o programa foi fechado. Não presumir direção/teclas sem confirmação pelo feedback falado da interface.
+
+
+### Teste de persistência da acessibilidade — falhou
+- **Procedimento:** na sessão acessível do RetroArch, com `Sair` selecionado e a descrição indicando que `Salvar configuração ao sair` está ativado, Anderson saiu pelo menu e reabriu o programa normalmente.
+- **Resultado relatado:** o RetroArch reabriu sem fala/acessibilidade. Portanto, a acessibilidade não ficou ativa para inicialização normal.
+- **Correção de diagnóstico:** o indicador `Salvar configuração ao sair` apenas confirma a opção geral de salvar alterações de configuração; não comprova que `accessibility_enable` tenha sido habilitado ou persistido. A recomendação de que sair pelo menu salvaria e resolveria a fala estava errada.
+- **Estado:** edição do arquivo de configuração permanece sem sucesso; `accessibility_enable` não foi confirmado como `true`. O método por argumento `--accessibility` continua sendo o único validado.
+- **Evitar repetição:** não repetir a sequência de fechar e abrir normalmente esperando que a fala persista, nem inferir persistência apenas pelo rótulo de salvamento. Próximo retorno à sessão acessível deve usar o argumento já testado; qualquer configuração persistente deve ser identificada e validada separadamente antes de orientar ação.

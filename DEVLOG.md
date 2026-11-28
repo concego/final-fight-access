@@ -222,3 +222,12 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - **Validação:** confirmação manual do usuário de que o recurso funcionou.
 - O argumento foi usado no lançamento; ainda não se confirmou que a opção Accessibility Enable foi salva para inicializações normais. Nenhuma configuração persistente foi alterada nesta etapa.
 - Próximo passo possível: salvar a acessibilidade nas configurações do RetroArch para que fique ativa sem precisar passar o argumento em cada abertura.
+
+
+### Tentativa de salvar a acessibilidade — navegação não concluída
+- **Objetivo:** salvar a opção de acessibilidade para que permaneça ativa em futuras inicializações.
+- **Procedimento tentado:** com RetroArch aberto pelo argumento `--accessibility`, foi sugerido pressionar seta para a direita para entrar em Settings.
+- **Resultado relatado por Anderson:** não foi possível navegar para a direita; ele acabou entrando em outra configuração e, ao tentar voltar, fechou o RetroArch. A reabertura/uso confirmou que a acessibilidade havia ficado ativa somente naquela sessão.
+- **Falha:** a orientação de navegação não estava suficientemente ancorada nas falas efetivamente ouvidas nem na estrutura do menu apresentado. Não repetir a sequência presumida de navegação sem confirmar foco/menu e instruções da versão instalada.
+- **Estado atual:** RetroArch foi fechado; persistência da opção não está configurada. A inicialização com `--accessibility` permanece o único procedimento confirmado.
+- **Próxima abordagem:** verificar a forma suportada de persistir `accessibility_enable` no arquivo de configuração ou obter a sequência exata para a versão atual antes de orientar novos comandos/teclas.

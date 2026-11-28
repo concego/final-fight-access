@@ -580,3 +580,12 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Current official Libretro docs identify the replacement as **MesenCE** (repo `libretro/MesenCE`; docs page still calls the core “Mesen2”), a maintained multi-system Libretro core with SNES support. The page provides supported extensions/features but does not establish that the NCI `READ_CORE_RAM` path will work for Final Fight 3, nor does the memory-monitoring list conclusively confirm this newer core.
 - The user authorized a temporary Mesen-S test, but installing a different core is a change in approach. No core was downloaded/installed and no settings changed. Ask Anderson whether to pivot to MesenCE, clearly stating memory access is unconfirmed and the same one-byte read-only NCI test will be attempted only if approved.
 - Sources: https://github.com/SourMesen/Mesen-S ; https://github.com/libretro/MesenCE ; https://docs.libretro.com/library/mesen2/ ; https://docs.libretro.com/guides/memorymonitoring/
+
+
+### 2026-11-28 — MesenCE approved for a temporary read-only test
+- Anderson approved trying MesenCE instead of archived Mesen-S. This authorizes a temporary test, not a permanent core selection. RAM read remains limited to one byte; no writes or cheats.
+- RetroArch cores directory existence was confirmed (`Test-Path` returned True); prior search found no Mesen-named file in that directory.
+- Official Libretro manual install instructions recommend the buildbot ZIP for the architecture and extracting the DLL into the core directory. Buildbot lists `mesen2_libretro.dll.zip` for Windows x86_64 as a nightly core; `.info` metadata may be needed for proper menu recognition, not for direct core loading.
+- Inspected one buildbot ZIP in the assistant workspace: it contained only `mesen2_libretro.dll` (9,920,022 bytes); ZIP integrity test passed and file begins with Windows PE magic MZ. ZIP SHA-256 `eba4893951e6cade3c33f1f1d29e9d2d113780b77a071d708351cb427bf91694`; DLL SHA-256 `0a91e25857f22fa4b1f3ad285c26fb0b0c2b8b68b3514ec3a77e2d73b4cb5ab3`. This is a mutable nightly URL, so compare local hash rather than assuming it is identical. Integrity inspection is not proof of runtime functionality.
+- `unzip` was unavailable in the assistant environment; Python zipfile inspection succeeded instead. Nothing has been downloaded or installed on Anderson's PC yet.
+- References: https://docs.libretro.com/guides/download-cores/ ; https://buildbot.libretro.com/nightly/windows/x86_64/latest/

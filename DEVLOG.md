@@ -179,3 +179,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Anderson informou que o RetroArch foi baixado e instalado.
 - Ainda não foi confirmado por comando o caminho instalado nem houve teste de inicialização, carregamento de core/conteúdo ou acessibilidade com NVDA.
 - Próximo passo: consultar a entrada de desinstalação do Windows para localizar o programa sem presumir diretório.
+
+
+### Caminho instalado confirmado por captura do PowerShell
+- Anderson enviou uma captura mostrando a entrada de desinstalação `RetroArch` e `DisplayIcon` em `C:\RetroArch-Win64\retroarch.exe`.
+- Registro do Windows confirma o executável instalado nesse caminho. Ainda não houve confirmação de inicialização nem teste de acessibilidade/fala.
+- Próximo passo: iniciar o executável e observar se o RetroArch abre; depois avaliar navegação com NVDA.

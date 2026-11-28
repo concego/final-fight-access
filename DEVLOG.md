@@ -492,3 +492,10 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Anderson executou `& 'C:\RetroArch-Win64\retroarch.exe' --command 'VERSION;127.0.0.1'` enquanto o jogo estava aberto. A captura mostra que o comando retornou ao prompt sem imprimir resposta nem erro; erros de Parser anteriores no topo são saída antiga, anteriores à consulta.
 - O formato `VERSION;127.0.0.1` está conforme documentação, mas a chamada CLI sozinha não mostra uma resposta visível no console, então o teste é inconclusivo: não prova que NCI recebeu nem que falhou.
 - Próximo teste: abrir um socket UDP de retorno no PowerShell, enviar `VERSION` explicitamente para 127.0.0.1:55355 e imprimir a resposta recebida; só depois avançar para leitura de memória.
+
+
+### UDP loopback VERSION probe failed at PowerShell parse time
+- **Command attempted:** inline PowerShell using `System.Net.Sockets.UdpClient` to send `VERSION` to `127.0.0.1:55355` and receive response.
+- **Observed:** screenshot shows multiple `ParserError`s, including `Argumento ausente na lista de parâmetros`, missing closing `)`, unexpected `\` tokens, and `MissingEndParenthesisInExpression`. The displayed command has backslashes before parentheses and tokens.
+- **Result:** no UDP request or response; NCI operational status remains untested. This is the same command-transport/escaping failure already observed. The user copied the supplied command; responsibility is mine.
+- **Process correction:** do not send another inline PowerShell one-liner with parentheses. The next route should be a small inspectable `.ps1` helper file with a simple `-File` invocation, after explicit approval to add that harness file, or another method that avoids inline parenthesis escaping.

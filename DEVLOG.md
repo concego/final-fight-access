@@ -681,3 +681,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### 2026-11-28 — Both VERSION and GET_STATUS time out with current listener active
 - Anderson reran the VERSION-only helper after confirming RetroArch PID 8244 and UDP endpoint `0.0.0.0:55355`; screenshot at 07:41 shows VERSION also returns `Sem resposta do RetroArch em 127.0.0.1:55355 dentro de 3 segundos.` So both status and version commands time out in the current launch despite a bound UDP socket. Earlier claims of a socket-reset exception for this same step are superseded by this direct screenshot. No RAM read occurred.
 - The MesenCE launch log reported ROM load success. Need inspect only local log lines relevant to `network_cmd`/NCI and core loading before further test, with no config edits or memory access.
+
+
+### 2026-11-28 — Log confirms Mesen2 core and ROM; test NCI after refocusing
+- Anderson's screenshot of filtered verbose log shows explicit `Loading dynamic libretro core from: C:\RetroArch-Win64\cores\mesen2_libretro.dll`, `Mesen2 libretro core initialized`, and `LoadRom returned: success` for Final Fight 3. Therefore active core and ROM are confirmed from the launch log; earlier hesitation to identify the core is resolved.
+- Current-session GET_STATUS and VERSION requests both timed out while PowerShell was focused. Because Anderson says RetroArch/game processing pauses when its window lacks focus, a focus-dependent NCI/runloop explanation is plausible but unverified.
+- Added `tools/test-retroarch-nci-status-after-focus.ps1` (commit recorded at publication): displays an instruction, waits 5 seconds to permit switching focus to RetroArch, then sends only GET_STATUS to loopback and waits 5 seconds. Static review confirms no RAM read/write, cheat, pause or input command. If successful, it should return `GET_STATUS PAUSED|PLAYING super_nes,...` or equivalent Mesen2 system id, and the session can proceed to the already approved one-byte read.

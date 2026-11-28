@@ -629,3 +629,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### 2026-11-28 — VERSION helper was not present locally; correct the test sequence
 - User's listing of `test-retroarch-nci-*` in the working folder showed only `test-retroarch-nci-status.ps1`. The attempted VERSION command failed because the assistant assumed the older VERSION helper was present at that location; it was not downloaded there. The NCI VERSION command therefore did not execute.
 - Corrective next step: download the already published `tools/test-retroarch-nci-version.ps1` to the same project folder, then run it once. This helper sends only `VERSION` to loopback and does not access game memory.
+
+
+### 2026-11-28 — VERSION query after MesenCE launch returned UDP socket error
+- After correcting the missing local helper path and downloading the VERSION script, Anderson ran `test-retroarch-nci-version.ps1`. Screenshot shows `Falha de socket: Foi forçado o cancelamento de uma conexão existente pelo host remoto` (Windows UDP socket error/connection reset). VERSION value was not received; no RAM access occurred.
+- Earlier GET_STATUS helper timed out. Together, the current test instance is not responding to NCI as expected; cause not yet established. Next diagnostic is to check whether a local UDP endpoint on port 55355 exists and which process owns it before further NCI attempts. Do not attempt a RAM read until endpoint and status/core identity are confirmed.

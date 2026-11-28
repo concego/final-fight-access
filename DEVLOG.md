@@ -624,3 +624,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### 2026-11-28 — VERSION helper path was not found
 - After GET_STATUS timed out, Anderson attempted the existing VERSION helper at `C:\Users\aande\Documents\TI\programando\ff3\test-retroarch-nci-version.ps1`; PowerShell returned `CommandNotFoundException` stating the term/path was not recognized. Thus VERSION was not sent and NCI responsiveness remains undetermined.
 - Do not repeat the invocation or infer the file was deleted; first list matching script names and full paths in the project folder, then use the exact actual path. Status timeout also remains a real recorded result; no RAM read occurred.
+
+
+### 2026-11-28 — VERSION helper was not present locally; correct the test sequence
+- User's listing of `test-retroarch-nci-*` in the working folder showed only `test-retroarch-nci-status.ps1`. The attempted VERSION command failed because the assistant assumed the older VERSION helper was present at that location; it was not downloaded there. The NCI VERSION command therefore did not execute.
+- Corrective next step: download the already published `tools/test-retroarch-nci-version.ps1` to the same project folder, then run it once. This helper sends only `VERSION` to loopback and does not access game memory.

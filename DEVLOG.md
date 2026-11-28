@@ -596,3 +596,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - User-provided screenshot showed ZIP SHA-256 `EBA4893951E6CADE3C33F1F1D29E9D2D113780B77A071D708351CB427BF91694`, matching the package hash independently inspected in the assistant workspace.
 - User-provided screenshot showed `mesen2_libretro.dll` at 9,920,022 bytes and SHA-256 `0A91E25857F22FA4B1F3AD285C26FB0B0C2B8B68B3514EC3A77E2D73B4CB5AB3`, matching the DLL independently extracted and checked. Other existing NCI scripts were present in that folder; preserve them.
 - Next step: copy only the verified DLL to `C:\RetroArch-Win64\cores`; then load it with the existing Final Fight 3 ROM and repeat the authorized read-only one-byte NCI test. Do not replace or remove Snes9x.
+
+
+### 2026-11-28 — Verified MesenCE installation copy
+- Anderson confirmed `C:\RetroArch-Win64\cores\mesen2_libretro.dll` exists at 9,920,022 bytes. Screenshot showed SHA-256 `0A91E25857F22FA4B1F3AD285C26FB0B0C2B8B68B3514EC3A77E2D73B4CB5AB3`, matching the verified downloaded DLL.
+- Core is installed alongside existing Snes9x; no replacement occurred. Next test requires loading Final Fight 3 explicitly with MesenCE and repeating only the authorized one-byte NCI read. ROM path is not yet known.

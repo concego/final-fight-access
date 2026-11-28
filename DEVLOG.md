@@ -196,3 +196,16 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 
 ### Estado
 - Nenhuma configuração foi alterada nem a sequência foi executada nesta etapa. O usuário ainda não confirmou se o RetroArch iniciou.
+
+
+## 2026-11-28 — Falha ao habilitar fala pelo menu visual do RetroArch
+
+### Procedimento tentado
+- Com RetroArch aberto, foi indicada a sequência do guia oficial: Left, Down, Enter, Up sete vezes, Enter duas vezes (ou Enter e Right).
+- Anderson relatou que Alt, clique direito e setas não produziram resposta e o NVDA não anunciou a interface.
+- A captura enviada mostra RetroArch aberto no menu Ozone, com a área principal e a barra File / Command / Window.
+
+### Avaliação e correção de rumo
+- O procedimento não funcionou neste ambiente e não deve ser repetido sem mudança concreta. O guia oficial reconhece que versões recentes usam Ozone por padrão, enquanto sua navegação descrita pressupõe XMB; a sequência não foi confirmada para esta interface/instalação.
+- Fonte alternativa consultada: um guia da comunidade para usuários cegos descreve iniciar `retroarch.exe` com o argumento `--accessibility`. Usaremos esse método como próxima tentativa, sem afirmar ainda que foi testado na versão instalada.
+- O comando seguinte deve fechar a instância atualmente aberta de RetroArch; depois, em passo separado, iniciar o executável com a opção de acessibilidade. Nenhuma alteração de configuração foi salva até aqui.

@@ -333,3 +333,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 
 ### Próximo passo
 - Fornecer um único comando PowerShell para criar o lançador, evitando sobrescrever um arquivo de mesmo nome. A criação ainda não foi confirmada pelo usuário.
+
+
+### Lançador `.bat` validado pelo usuário
+- Anderson confirmou que a criação/uso do lançador foi bem-sucedida: “Bingo! Agora temos um jeito fácil e rápido de fazer quando precisar”.
+- O procedimento aprovado cria `C:\Users\aande\Documents\TI\programando\ff3\abrir-retroarch-acessivel.bat`, que apenas inicia `C:\RetroArch-Win64\retroarch.exe --accessibility`.
+- **Resultado:** caminho rápido para abrir o RetroArch com fala em futuras sessões, sem editar `retroarch.cfg`. A persistência global da configuração continua desnecessária para o fluxo atual.

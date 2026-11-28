@@ -231,3 +231,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - **Falha:** a orientação de navegação não estava suficientemente ancorada nas falas efetivamente ouvidas nem na estrutura do menu apresentado. Não repetir a sequência presumida de navegação sem confirmar foco/menu e instruções da versão instalada.
 - **Estado atual:** RetroArch foi fechado; persistência da opção não está configurada. A inicialização com `--accessibility` permanece o único procedimento confirmado.
 - **Próxima abordagem:** verificar a forma suportada de persistir `accessibility_enable` no arquivo de configuração ou obter a sequência exata para a versão atual antes de orientar novos comandos/teclas.
+
+
+### Arquivo de configuração do RetroArch localizado
+- A captura do PowerShell mostra `C:\RetroArch-Win64\retroarch.cfg` como resultado da busca por `retroarch.cfg`.
+- Localização confirmada; ainda não foi lido nem alterado o valor de acessibilidade.
+- Próximo passo: ler somente a linha `accessibility_enable` para decidir a correção mínima, se necessária.

@@ -168,3 +168,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### Próxima etapa autorizada
 - Anderson autorizou receber o comando para preparar a instalação. O primeiro passo será baixar o instalador oficial para a pasta Downloads. A instalação em si só será iniciada em uma etapa posterior, depois de confirmar que o download terminou.
 - Nenhum arquivo foi baixado ou executado nesta etapa.
+
+
+### Download do instalador confirmado pelo usuário
+- Anderson informou que baixou o instalador do RetroArch.
+- O arquivo ainda não foi conferido pelo PowerShell nem executado; a próxima verificação orientada é conferir existência e tamanho em Downloads antes de iniciar instalação.

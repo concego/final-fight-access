@@ -555,3 +555,11 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Anderson executou `Invoke-WebRequest` para baixar `test-retroarch-nci-cheevos-read.ps1` na pasta local do projeto; captura mostra retorno ao prompt sem erro após a linha do download.
 - A execução do novo helper ainda está pendente. Os erros de análise vermelhos no topo pertencem a tentativas anteriores e não à linha de download.
 - Próximo passo: executar o script local; ele consulta `GET_STATUS` e, se o jogo estiver carregado, tenta somente `READ_CORE_RAM 7E0558 1` via loopback.
+
+
+### NCI `READ_CORE_RAM` probe: failure; investigate alternate SNES core
+- Anderson ran `tools/test-retroarch-nci-cheevos-read.ps1`. Screenshot confirms `STATUS: GET_STATUS PAUSED super_nes,Final Fight 3 (USA),crc32=a916e708` and `RAM: READ_CORE_RAM 7e0558 -1`.
+- Per official NCI documentation, `READ_CORE_RAM` reads via achievement addresses, requires CHEEVOS support, and returns `-1` on failure. No RAM byte was returned, so the candidate address/value is not validated. Earlier `READ_CORE_MEMORY` returned `no memory map defined`; both NCI read paths failed with the current `super_nes` core.
+- Official libretro Memory Monitoring documentation lists Mesen-S among SNES cores supporting memory monitoring; the same SNES list includes older Snes9x variants but not the current mainline Snes9x core. The current mainline Snes9x core's library page does not list Memory Monitoring as a supported feature. These published lists suggest a separate-core experiment, but do not guarantee compatibility with this ROM or that RetroArch NCI will expose its memory map.
+- No core was changed and no additional software was installed. Ask Anderson before switching to/installing a different core. Proposed next step: investigate/try Mesen-S with the same local ROM, then run only a one-byte read through the existing read-only helper. Risks: core compatibility/state differences; avoid overwriting saves/states, and return to Snes9x if it does not load.
+- Source: https://docs.libretro.com/development/retroarch/network-control-interface/ and https://docs.libretro.com/guides/memorymonitoring/

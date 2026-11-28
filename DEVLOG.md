@@ -601,3 +601,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### 2026-11-28 — Verified MesenCE installation copy
 - Anderson confirmed `C:\RetroArch-Win64\cores\mesen2_libretro.dll` exists at 9,920,022 bytes. Screenshot showed SHA-256 `0A91E25857F22FA4B1F3AD285C26FB0B0C2B8B68B3514EC3A77E2D73B4CB5AB3`, matching the verified downloaded DLL.
 - Core is installed alongside existing Snes9x; no replacement occurred. Next test requires loading Final Fight 3 explicitly with MesenCE and repeating only the authorized one-byte NCI read. ROM path is not yet known.
+
+
+### 2026-11-28 — Ready to launch test ROM with MesenCE
+- Anderson provided local ROM path `C:\Users\aande\Documents\TI\programando\ff3\game\Final Fight 3 (USA).sfc` and confirmed RetroArch was closed at 07:07 -03.
+- Next step is a one-time launch with `--accessibility`, explicit `-L C:\RetroArch-Win64\cores\mesen2_libretro.dll`, and that ROM path. Verify `GET_STATUS` reports MesenCE before any NCI RAM read. If status does not identify MesenCE and correct content, stop without attempting a read.

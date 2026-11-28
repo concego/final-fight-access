@@ -140,3 +140,14 @@ Anderson indicou que podemos tentar o RetroArch. Fica acordado usá-lo como **pr
 ### Estado
 
 Referência técnica para discussão; nenhuma mudança de arquitetura ou foco foi aprovada. A arquitetura interna do Tekken 3 Access ainda não foi confirmada a partir de código-fonte público nesta inspeção.
+
+
+## Possibilidade de integração: scripts externos via Network Control Interface do RetroArch
+
+- **Estado:** possibilidade técnica identificada, ainda não testada nem aprovada como arquitetura.
+- A documentação oficial do RetroArch descreve uma interface de controle de rede (NCI) por UDP. Programas/scripts externos podem enviar comandos a uma instância em execução, por exemplo consultar status, enviar controles de menu/jogo e, quando disponível, ler/escrever memória do core.
+- O NCI não equivale a um ambiente de scripting embutido com callbacks em cada frame. A issue oficial de suporte a Lua (`libretro/RetroArch#6454`) permanece aberta; ela discute justamente adicionar scripting Lua integrado.
+- Possível ponte: um helper externo consulta os dados do jogo via NCI e encaminha textos/sinais ao Prism. Isso poderia aproveitar o RetroArch sem injetar DLL nem desenvolver imediatamente um emulador próprio.
+- **Limite crítico:** `READ_CORE_MEMORY` depende de o core fornecer um mapa de memória do sistema e descritores válidos. Ainda não verificamos se o core Snes9x instalado expõe os endereços relevantes de Final Fight 3. Mesmo com leitura disponível, seria necessário descobrir o significado dos endereços e a frequência/latência aceitáveis; a NCI não identifica automaticamente menus, personagens ou eventos do jogo.
+- Outras cautelas: habilitar `network_cmd_enable` abre uma interface UDP local; confirmar bind/endereço e não expor a porta em rede pública. Um helper deve lidar com respostas/erros e evitar polling excessivo.
+- **Próxima investigação proposta:** verificar, sem modificar configurações ainda, se a versão instalada documenta/aceita NCI e se Snes9x fornece memória legível; então criar um experimento mínimo autorizado.

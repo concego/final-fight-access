@@ -526,3 +526,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Static review: creates a UDP client, sends `GET_STATUS` to `127.0.0.1:55355`; only if a loaded/playing or paused content response is confirmed, sends exactly one `READ_CORE_MEMORY 7E0558 1` request. If contentless/timeout/unrecognized status, skips memory read. No writes, cheats, reset, input, or other state-changing commands.
 - The candidate address is derived from a published PAR-like code `7E055864`, but its match to this particular ROM/core and meaning are unverified. The probe tests whether the NCI/core memory map can read it, not whether the byte equals a known value.
 - Download and execution by Anderson remain pending.
+
+
+### Read-only NCI memory probe downloaded locally
+- Anderson executou `Invoke-WebRequest` para `test-retroarch-nci-memory.ps1` na pasta local do projeto; captura mostra retorno limpo ao prompt após download.
+- A captura também mostra a execução bem-sucedida do helper anterior `test-retroarch-nci-version.ps1`, cuja saída foi `1.22.2`; ParserError vermelho acima é de tentativa anterior inline, não do helper.
+- O novo script ainda não foi executado. Próximo passo: invocar o caminho local; ele verifica status, e só com conteúdo carregado tenta uma leitura de 1 byte em `7E0558`.

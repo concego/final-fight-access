@@ -645,3 +645,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Anderson ran `Get-Process -Name retroarch ... | Select-Object Id,Path`; screenshot shows no rows, so no process named `retroarch` was running at query time. This does not determine whether the user closed it or it exited/crashed.
 - Official Libretro logging guide documents Windows invocation with `-v --log-file retroarch.log`; CLI guide supports `--verbose`. For diagnosis, next attempt should relaunch the same known executable, accessibility flag, explicit MesenCE core, and ROM, adding verbose logging to a log file in the project folder. Do not change config/core or run NCI memory reads during this diagnostic. After exiting/if it closes, inspect targeted error/fatal/core-loading lines locally instead of asking user to paste the whole log.
 - References: https://docs.libretro.com/guides/generating-retroarch-logs/ ; https://docs.libretro.com/guides/cli-intro/
+
+
+### Correction — RetroArch remained open; focus pause is expected behavior
+- Anderson clarified that RetroArch remained open; the game does not run while the window lacks focus. The empty `Get-Process -Name retroarch` screenshot was misinterpreted as proof RetroArch had exited. Withdraw that conclusion: process state is unresolved from that output, and do not launch another instance on that basis.
+- The user has not yet confirmed running the proposed verbose-log launch command; do not assume it ran. Keep the existing RetroArch instance as-is, with window focus required for the game to advance. This focus behavior alone does not explain the absent UDP endpoint / NCI timeout. No memory read occurred.

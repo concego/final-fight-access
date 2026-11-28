@@ -639,3 +639,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### 2026-11-28 — No UDP endpoint shown for NCI port 55355
 - Anderson ran `Get-NetUDPEndpoint -LocalPort 55355 ...` twice while the MesenCE-launched session was active. Screenshot shows both returned to the prompt with no endpoint rows. This is consistent with no UDP listener bound to that local port at the time; it does not reveal why.
 - Together with GET_STATUS timeout and VERSION UDP reset, NCI on this launched session is unavailable. No memory read attempted. Next check whether the RetroArch process is still running and identify its executable path/PID before deciding whether to inspect configuration/logging.
+
+
+### 2026-11-28 — RetroArch process absent during diagnostic; collect verbose launch log
+- Anderson ran `Get-Process -Name retroarch ... | Select-Object Id,Path`; screenshot shows no rows, so no process named `retroarch` was running at query time. This does not determine whether the user closed it or it exited/crashed.
+- Official Libretro logging guide documents Windows invocation with `-v --log-file retroarch.log`; CLI guide supports `--verbose`. For diagnosis, next attempt should relaunch the same known executable, accessibility flag, explicit MesenCE core, and ROM, adding verbose logging to a log file in the project folder. Do not change config/core or run NCI memory reads during this diagnostic. After exiting/if it closes, inspect targeted error/fatal/core-loading lines locally instead of asking user to paste the whole log.
+- References: https://docs.libretro.com/guides/generating-retroarch-logs/ ; https://docs.libretro.com/guides/cli-intro/

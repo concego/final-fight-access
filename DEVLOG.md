@@ -264,3 +264,11 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - **Resultado observado na captura:** novos erros `ParserError`, com parênteses inesperados/ausentes e argumento ausente; o texto de erro mostra barras invertidas junto a partes da sintaxe.
 - **Conclusão:** o comando entregue continuou inadequado para copiar/executar no PowerShell; a alteração não foi aplicada. Não repetir versões com regex/escaping para esta tarefa.
 - **Próxima correção:** simplificar para `.Replace()` sobre o texto literal exato `accessibility_enable = "false"`, sem regex, e verificar o resultado em etapa separada.
+
+
+### Terceira falha ao alterar accessibility_enable — comandos chegam com caracteres corrompidos
+- **Tentativa:** comando PowerShell com `Get-Content -Raw`, `.Contains()`, `.Replace()` e `Set-Content`, sem regex.
+- **Resultado observado na captura:** `ParserError` persiste. A linha que o PowerShell apresenta contém barras invertidas diante de parênteses, por exemplo `\(\$p -Raw; \)` e `\(\$c.Contains\(\$old\)\)`, além de tokens inesperados `)` e `\` e parênteses de fechamento ausentes.
+- **Diagnóstico:** isso não é explicado apenas por erro de sintaxe do comando-fonte; o texto foi transformado/escapado antes ou durante a cópia/entrada no PowerShell. As três abordagens fornecidas falharam, e a mudança do arquivo não foi confirmada. Não continuar iterando comandos longos de uma linha nem repetir as mesmas famílias de sintaxe.
+- **Correção de processo:** interromper tentativas de escrita. Primeiro comparar o texto exato apresentado no PowerShell com o comando enviado e identificar como os caracteres foram alterados. Só propor nova tentativa depois de explicar a causa e validar a sintaxe; preferir um procedimento mais simples e em etapas se autorizado por Anderson.
+- **Estado atual:** `accessibility_enable` continua sem confirmação de alteração; a ativação por `--accessibility` funcionou apenas naquela sessão.

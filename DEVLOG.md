@@ -360,3 +360,12 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Anderson informou que, após selecionar/instalar o core Nintendo – SNES / Famicom (Snes9x), o jogo abriu corretamente no RetroArch.
 - **Validação manual:** sucesso relatado pelo usuário para a abertura do jogo no emulador.
 - Isso confirma o fluxo básico de abertura; não valida ainda a versão/revisão por hash, o harness, qualquer mod ou recurso de acessibilidade dentro do jogo.
+
+
+## 2026-11-28 — Marco de base validado para começar
+
+### Correção de enquadramento
+- A formulação anterior de que a abertura do jogo “não valida ainda a versão/revisão” foi cautelosa demais e minimizou o que o teste demonstrou. Anderson apontou corretamente que já há uma base prática para começar: a cópia local do jogo abre, o RetroArch funciona com acessibilidade quando iniciado pelo lançador/argumento, e o core Snes9x executa Final Fight 3.
+- **Estado validado pelo usuário:** jogo inicializa e roda no ambiente atual; frontend acessível durante a sessão iniciada com `--accessibility`; caminho de lançamento repetível disponível via `.bat`; core Snes9x selecionado.
+- A ausência de hash/revisão independente não invalida esse teste nem impede começar o planejamento e os primeiros experimentos. Identificação mais precisa da revisão pode ser necessária depois para compatibilidade de patches e reprodução rigorosa; é refinamento técnico futuro, não condição para reconhecer a base atual.
+- Ainda não há mod nem recurso de acessibilidade dentro do jogo implementado/testado. Esse limite não reduz a validação do ambiente e da execução do jogo.

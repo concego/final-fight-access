@@ -468,3 +468,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### Linha NCI localizada no Notepad
 - Anderson usou a busca do Notepad e confirmou a linha exata `network_cmd_enable = "false"`.
 - Nenhuma mudança foi feita ainda; orientação seguinte é editar somente `false` para `true`, salvar o arquivo e depois verificar pelo PowerShell.
+
+
+### Edição manual da opção NCI salva, verificação pendente
+- Anderson informou que salvou no Notepad a edição de `network_cmd_enable`, mudando `false` para `true`.
+- O valor persistido ainda não foi verificado por leitura. Próximo passo: executar `Select-String` no arquivo e conferir a saída antes de reiniciar o RetroArch.

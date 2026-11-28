@@ -92,3 +92,14 @@ Para **desenvolvimento e investigação**, BizHawk é o candidato mais forte a t
 ### Direção acordada depois da pesquisa — 2026-11-27
 
 Anderson indicou que podemos tentar o RetroArch. Fica acordado usá-lo como **primeiro candidato para investigação e teste**, sobretudo pela acessibilidade documentada do frontend e pelo OCR. Isso substitui a recomendação anterior de começar os experimentos de uso pelo BizHawk; não transforma RetroArch em escolha final do projeto e não afirma que OCR vá cobrir a acessibilidade da ação. A viabilidade de scripts/acesso a estado interno, o core adequado para Final Fight 3, a revisão do jogo e a acessibilidade prática no Windows com NVDA ainda precisam ser avaliadas. Nenhum download, instalação ou teste foi feito nesta etapa.
+
+
+### Possibilidade: lançador `.bat` para iniciar o RetroArch com acessibilidade
+
+- **Estado:** proposta para discussão; ainda não criada nem aprovada como parte do projeto.
+- **Problema:** a opção `--accessibility` funcionou, mas não fica ativa ao abrir o RetroArch normalmente, então é preciso lembrar de usar o argumento em cada sessão.
+- **Possibilidade:** criar um pequeno arquivo `.bat` que inicie `C:\RetroArch-Win64\retroarch.exe` com `--accessibility`, evitando redigitar o comando no PowerShell.
+- **Benefício esperado:** abertura repetível com fala, sem editar `retroarch.cfg` nem depender da configuração persistente que falhou.
+- **Limites:** não salva a configuração e não ativa acessibilidade ao iniciar o RetroArch por outros atalhos; só automatiza a abertura por esse lançador.
+- **Pontos a decidir:** onde guardar o `.bat` (atalho pessoal fora do repositório ou arquivo documentado no projeto), qual o nome e se deve abrir console ou iniciar o RetroArch diretamente.
+- **Avaliação:** executar o lançador e confirmar que a interface fala; fechar e abrir novamente usando o mesmo `.bat` para verificar repetibilidade.

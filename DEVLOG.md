@@ -272,3 +272,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - **Diagnóstico:** isso não é explicado apenas por erro de sintaxe do comando-fonte; o texto foi transformado/escapado antes ou durante a cópia/entrada no PowerShell. As três abordagens fornecidas falharam, e a mudança do arquivo não foi confirmada. Não continuar iterando comandos longos de uma linha nem repetir as mesmas famílias de sintaxe.
 - **Correção de processo:** interromper tentativas de escrita. Primeiro comparar o texto exato apresentado no PowerShell com o comando enviado e identificar como os caracteres foram alterados. Só propor nova tentativa depois de explicar a causa e validar a sintaxe; preferir um procedimento mais simples e em etapas se autorizado por Anderson.
 - **Estado atual:** `accessibility_enable` continua sem confirmação de alteração; a ativação por `--accessibility` funcionou apenas naquela sessão.
+
+
+### Esclarecimento sobre o formato de comandos PowerShell
+- Anderson esclareceu que, quando uma etapa contém várias instruções PowerShell, elas devem ficar na mesma linha física e ser separadas por ponto e vírgula (`;`).
+- Seguir esse formato ao fornecer comandos PowerShell. Continuar enviando um passo por mensagem e aguardar o resultado antes do próximo passo.
+- Essa convenção foi registrada; ela não explica, por si só, os ParserErrors anteriores. A causa exata de os comandos terem falhado continua em aberto e nenhum novo comando de alteração foi enviado.

@@ -37,3 +37,11 @@ Registrar cada pendência quando houver informação suficiente para formular a 
 - **Limites:** não confirma compatibilidade de Final Fight 3, acessibilidade satisfatória com NVDA no ambiente do usuário, nem acesso programático aos dados internos necessários a uma camada de acessibilidade.
 - **Próxima etapa:** definir a versão do jogo e preparar a avaliação no Windows, fornecendo os comandos de PowerShell um de cada vez conforme o fluxo acordado.
 - **Data:** 2026-11-27
+
+
+### D-005 — Lançador local do RetroArch com acessibilidade
+- **Estado:** aprovada
+- **Decisão:** criar um `.bat` na pasta local `C:\Users\aande\Documents\TI\programando\ff3`.
+- **Comportamento:** iniciar `C:\RetroArch-Win64\retroarch.exe` com `--accessibility`, sem alterar outras configurações ou carregar jogo/conteúdo.
+- **Escopo:** ferramenta local de preparo/teste; não incluir nas releases de distribuição do mod.
+- **Data:** 2026-11-28

@@ -676,3 +676,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - After confirming PID 8244 is `C:\RetroArch-Win64\retroarch.exe` and endpoint `0.0.0.0:55355` belongs to it, Anderson reran status-only helper. Screenshot at 07:38 shows `Sem resposta do RetroArch em 127.0.0.1:55355 dentro de 3 segundos.` Thus timeout occurred while that instance/listener was active. No memory command was sent.
 - The visible PowerShell transcript also includes earlier VERSION attempt/socket error and endpoint/process checks; some earlier failures may have occurred while RetroArch was closed. Current live GET_STATUS timeout is conclusive for this session.
 - Next: run the VERSION-only helper against the current open instance to check whether NCI replies to another valid command. If it replies, distinguish GET_STATUS-specific issue; if it times out/errors, inspect NCI configuration/log and firewall behavior. Do not attempt RAM access until core identity is confirmed.
+
+
+### 2026-11-28 — Both VERSION and GET_STATUS time out with current listener active
+- Anderson reran the VERSION-only helper after confirming RetroArch PID 8244 and UDP endpoint `0.0.0.0:55355`; screenshot at 07:41 shows VERSION also returns `Sem resposta do RetroArch em 127.0.0.1:55355 dentro de 3 segundos.` So both status and version commands time out in the current launch despite a bound UDP socket. Earlier claims of a socket-reset exception for this same step are superseded by this direct screenshot. No RAM read occurred.
+- The MesenCE launch log reported ROM load success. Need inspect only local log lines relevant to `network_cmd`/NCI and core loading before further test, with no config edits or memory access.

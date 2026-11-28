@@ -369,3 +369,11 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - **Estado validado pelo usuário:** jogo inicializa e roda no ambiente atual; frontend acessível durante a sessão iniciada com `--accessibility`; caminho de lançamento repetível disponível via `.bat`; core Snes9x selecionado.
 - A ausência de hash/revisão independente não invalida esse teste nem impede começar o planejamento e os primeiros experimentos. Identificação mais precisa da revisão pode ser necessária depois para compatibilidade de patches e reprodução rigorosa; é refinamento técnico futuro, não condição para reconhecer a base atual.
 - Ainda não há mod nem recurso de acessibilidade dentro do jogo implementado/testado. Esse limite não reduz a validação do ambiente e da execução do jogo.
+
+
+## 2026-11-28 — Prism proposto para saída de fala
+
+- Anderson sugeriu Prism como tecnologia inicial para fazer o leitor falar.
+- Consultado o repositório oficial [ethindp/prism](https://github.com/ethindp/prism): apresenta-se como uma API unificada de abstração para fala/leitores de tela, com API C e C++ e seleção de backend disponível; requer Windows 10+ no Windows e usa C++23 no projeto nativo.
+- Distinção anotada: Prism fala mensagens fornecidas pelo mod, mas não reconhece nem interpreta sozinho a imagem ou o estado do jogo. É preciso definir primeiro como obter dados de Final Fight 3 e como a camada correspondente chamará Prism.
+- Registrado como candidato em discussão, sem aprovação, instalação, build ou teste.

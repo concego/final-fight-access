@@ -432,3 +432,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - A consulta foi bem-sucedida; os ParserErrors antigos visíveis acima no terminal são saída anterior e não foram gerados por este comando de consulta.
 - Para prosseguir com o teste de memória via NCI, será necessário mudar `network_cmd_enable` para `true` e reiniciar o RetroArch. Isso altera a configuração local; nenhum valor foi alterado ainda.
 - A porta configurada é 55355. O teste deve permanecer restrito a localhost e somente leitura; não enviar comandos de escrita de memória. A ativação permanece pendente de autorização explícita de Anderson.
+
+
+### Revisão de segurança antes de ativar a NCI
+- Após Anderson autorizar o teste de leitura, consultei a issue oficial do RetroArch sobre binding de rede: https://github.com/libretro/RetroArch/issues/19459. A issue informa que o NCI chama a inicialização do socket com endereço de servidor nulo, interpretado como `0.0.0.0`; o pedido de endereço configurável foi aberto porque isso permite controle não autenticado de fora do próprio host.
+- A NCI inclui comandos de controle e de escrita de memória, embora nosso plano use apenas leitura. Portanto, não é seguro assumir que habilitá-la na porta UDP 55355 ficará restrito ao localhost.
+- **Estado:** a opção ainda está `false`; nenhuma configuração foi alterada. A autorização para fazer o teste não deve ser interpretada como consentimento para expor uma interface de controle sem proteção. Pausar até definir isolamento/proteção (por exemplo, regra de firewall validada ou sessão sem conectividade externa) e testar que o acesso local continua funcionando.

@@ -425,3 +425,10 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - O teste será somente de leitura; não escrever na memória, ativar cheats ou modificar a ROM.
 - Primeiro passo: inspecionar `retroarch.cfg` para ver se `network_cmd_enable` e a porta NCI já estão configurados. Nenhuma configuração foi alterada ainda.
 - Se NCI estiver desativada, explicar e propor a alteração mínima antes de pedir execução. Depois, testar conexão local e só então tentar ler um endereço de cheat publicado como pista, verificando limitações do mapa de memória do core.
+
+
+### NCI config check: interface disabled
+- Anderson executou a consulta PowerShell de leitura do `retroarch.cfg`. A captura mostra: `network_cmd_enable = "false"` e `network_cmd_port = "55355"`.
+- A consulta foi bem-sucedida; os ParserErrors antigos visíveis acima no terminal são saída anterior e não foram gerados por este comando de consulta.
+- Para prosseguir com o teste de memória via NCI, será necessário mudar `network_cmd_enable` para `true` e reiniciar o RetroArch. Isso altera a configuração local; nenhum valor foi alterado ainda.
+- A porta configurada é 55355. O teste deve permanecer restrito a localhost e somente leitura; não enviar comandos de escrita de memória. A ativação permanece pendente de autorização explícita de Anderson.

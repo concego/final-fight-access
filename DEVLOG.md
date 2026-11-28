@@ -613,3 +613,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Next action is a standalone loopback `GET_STATUS` only. Do not run the older generic memory script yet: it would automatically attempt the byte read on any loaded core before verifying the returned core identifier. Read only after status confirms MesenCE and Final Fight 3.
 
 - Added and statically reviewed `tools/test-retroarch-nci-status.ps1` in commit `abcfbfd7e6705da7696e0defa2bfa4218ce3abc7`. It sends only `GET_STATUS` to loopback; no RAM reads/writes, cheats or input commands.
+
+
+### 2026-11-28 — NCI GET_STATUS timed out after MesenCE launch
+- Anderson ran the reviewed status-only helper; screenshot shows `Sem resposta do RetroArch em 127.0.0.1:55355 dentro de 3 segundos.` No memory request was sent.
+- Screenshot also shows the earlier inline status command's ParserErrors; these are the already documented assistant syntax error and did not run.
+- A GET_STATUS timeout does not show whether MesenCE loaded or whether NCI is responsive. Next diagnostic: use the previously successful VERSION-only helper against the same loopback port. If VERSION responds, investigate GET_STATUS-specific behavior; if it times out too, NCI listener/configuration likely differs in this launch. Do not attempt RAM read until status/core can be verified.

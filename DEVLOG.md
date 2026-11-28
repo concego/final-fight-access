@@ -532,3 +532,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Anderson executou `Invoke-WebRequest` para `test-retroarch-nci-memory.ps1` na pasta local do projeto; captura mostra retorno limpo ao prompt após download.
 - A captura também mostra a execução bem-sucedida do helper anterior `test-retroarch-nci-version.ps1`, cuja saída foi `1.22.2`; ParserError vermelho acima é de tentativa anterior inline, não do helper.
 - O novo script ainda não foi executado. Próximo passo: invocar o caminho local; ele verifica status, e só com conteúdo carregado tenta uma leitura de 1 byte em `7E0558`.
+
+
+### NCI `READ_CORE_MEMORY` response: core does not expose memory map
+- Screenshot from Anderson's helper execution shows `STATUS: GET_STATUS PAUSED super_nes,Final Fight 3 (USA),crc32=a916e708` and `MEMORY: READ_CORE_MEMORY 7e0558 -1 no memory map defined`.
+- This confirms the game is loaded and paused in core `super_nes` (as identified by RetroArch status); it does **not** confirm any RAM bytes were read. `READ_CORE_MEMORY` is unavailable because the core does not advertise a system memory map.
+- The NCI documentation also defines `READ_CORE_RAM`, using achievement addresses and requiring CHEEVOS support. Next, try only one byte at the same candidate address `7E0558` through that read-only command, in a separate helper. No memory write or cheat.

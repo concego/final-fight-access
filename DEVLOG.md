@@ -354,3 +354,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - A documentação oficial confirma que o RetroArch precisa de cores para executar conteúdo e instrui instalá-los em Online Updater > Core Downloader; a documentação do core Snes9x lista `.sfc` como extensão suportada.
 - Isso torna a instalação do Snes9x o próximo teste mais direto. Ainda não foi confirmado se o core está ausente, e não houve tentativa de carregamento após instalar o core.
 - Nenhuma configuração ou arquivo do jogo foi alterado nesta etapa.
+
+
+### Final Fight 3 abriu com o core Snes9x
+- Anderson informou que, após selecionar/instalar o core Nintendo – SNES / Famicom (Snes9x), o jogo abriu corretamente no RetroArch.
+- **Validação manual:** sucesso relatado pelo usuário para a abertura do jogo no emulador.
+- Isso confirma o fluxo básico de abertura; não valida ainda a versão/revisão por hash, o harness, qualquer mod ou recurso de acessibilidade dentro do jogo.

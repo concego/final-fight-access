@@ -257,3 +257,10 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - **Conclusão:** a sintaxe e o escaping do comando fornecido estavam incorretos para PowerShell; a alteração não foi aplicada. Não repetir esse comando.
 - **Correção planejada:** usar um padrão regex em string literal com aspas simples, conferir exatamente uma correspondência antes de escrever e substituir o texto da linha identificada; não usar escaping de aspas duplas como se fosse sintaxe de outra shell.
 - **Estado do arquivo:** permanece sem alteração confirmada; verificar resultado depois do novo comando.
+
+
+### Segunda falha de sintaxe no comando para accessibility_enable
+- **Procedimento tentado:** segunda versão de uma linha PowerShell com regex e chamadas .NET.
+- **Resultado observado na captura:** novos erros `ParserError`, com parênteses inesperados/ausentes e argumento ausente; o texto de erro mostra barras invertidas junto a partes da sintaxe.
+- **Conclusão:** o comando entregue continuou inadequado para copiar/executar no PowerShell; a alteração não foi aplicada. Não repetir versões com regex/escaping para esta tarefa.
+- **Próxima correção:** simplificar para `.Replace()` sobre o texto literal exato `accessibility_enable = "false"`, sem regex, e verificar o resultado em etapa separada.

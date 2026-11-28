@@ -4,16 +4,15 @@
 
 Identificar uma combinação concreta de jogo, plataforma e ferramenta antes de escolher arquitetura ou escrever código específico.
 
-## Inventário a preencher
+## Inventário atual
 
-- Plataforma/edição do jogo:
-- Região e revisão identificável:
-- Como a revisão será verificada sem compartilhar o arquivo do jogo:
-- Ambiente de execução (hardware/emulador e versão):
-- Sistema operacional e ferramentas disponíveis:
-- Técnica de modificação candidata:
-- Formato de distribuição pretendido (por exemplo, patch separado):
-- Restrições legais e de redistribuição relevantes:
+- **Jogo:** Final Fight 3; o arquivo local informado pelo usuário se chama `Final Fight 3 (USA).sfc`.
+- **Execução confirmada:** o usuário confirmou que o jogo abriu corretamente no RetroArch usando o core Nintendo – SNES / Famicom (Snes9x).
+- **Emulador:** RetroArch 1.22.2, conforme captura enviada pelo usuário.
+- **Acessibilidade do frontend:** fala do RetroArch funciona quando iniciado com `--accessibility`; o lançador local `.bat` foi validado pelo usuário. A configuração permanente não foi gravada.
+- **Sistema operacional:** Windows, confirmado pelo ambiente e comandos PowerShell usados.
+- **Revisão/hash exato do arquivo:** ainda não levantado; isso não impede o marco de execução já validado, mas pode ser necessário para reproduzir o teste ou orientar um patch específico.
+- **Técnica de modificação, ferramentas de inspeção, harness do mod e formato de distribuição:** em aberto.
 
 ## Perguntas de investigação
 
@@ -29,6 +28,6 @@ Identificar uma combinação concreta de jogo, plataforma e ferramenta antes de 
 
 - Separar fatos observados de hipóteses e inferências.
 - Registrar versões, comandos, parâmetros e resultados relevantes.
-- Não alegar compatibilidade com base apenas em inspeção estática ou em uma compilação.
+- Não alegar compatibilidade de um patch com revisões não testadas. A inicialização e execução do jogo já foram validadas manualmente pelo usuário no ambiente descrito.
 - Não solicitar que arquivos protegidos do jogo sejam enviados ao repositório.
 - Não iniciar alterações de ROM ou publicação enquanto alvo e abordagem não estiverem acordados.

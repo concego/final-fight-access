@@ -634,3 +634,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### 2026-11-28 — VERSION query after MesenCE launch returned UDP socket error
 - After correcting the missing local helper path and downloading the VERSION script, Anderson ran `test-retroarch-nci-version.ps1`. Screenshot shows `Falha de socket: Foi forçado o cancelamento de uma conexão existente pelo host remoto` (Windows UDP socket error/connection reset). VERSION value was not received; no RAM access occurred.
 - Earlier GET_STATUS helper timed out. Together, the current test instance is not responding to NCI as expected; cause not yet established. Next diagnostic is to check whether a local UDP endpoint on port 55355 exists and which process owns it before further NCI attempts. Do not attempt a RAM read until endpoint and status/core identity are confirmed.
+
+
+### 2026-11-28 — No UDP endpoint shown for NCI port 55355
+- Anderson ran `Get-NetUDPEndpoint -LocalPort 55355 ...` twice while the MesenCE-launched session was active. Screenshot shows both returned to the prompt with no endpoint rows. This is consistent with no UDP listener bound to that local port at the time; it does not reveal why.
+- Together with GET_STATUS timeout and VERSION UDP reset, NCI on this launched session is unavailable. No memory read attempted. Next check whether the RetroArch process is still running and identify its executable path/PID before deciding whether to inspect configuration/logging.

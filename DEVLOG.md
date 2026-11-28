@@ -568,3 +568,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### Autorização para tentar Mesen-S como core alternativo
 - Anderson respondeu “Podemos” à proposta de tentar Mesen-S temporariamente para repetir uma leitura de apenas 1 byte.
 - Escopo: primeiro verificar sem alterações se o core já está instalado; se ausente, pedir confirmação/seguir apenas dentro do escopo autorizado antes de instalar. Não alterar ROM, saves ou estados; manter Snes9x como caminho conhecido e voltar a ele se Mesen-S não carregar. Qualquer leitura continuará somente via helper read-only e loopback.
+
+
+### Verificação inicial do Mesen-S não encontrou arquivo correspondente
+- Anderson executou busca por arquivos `*mesen*` em `C:\RetroArch-Win64\cores` com `-ErrorAction SilentlyContinue`; não houve resultado.
+- Como erros foram suprimidos, isto indica apenas que não apareceu arquivo correspondente; ainda não confirma se a pasta existe. Próximo passo: verificar `Test-Path` da pasta sem alterações.

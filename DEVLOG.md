@@ -650,3 +650,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### Correction — RetroArch remained open; focus pause is expected behavior
 - Anderson clarified that RetroArch remained open; the game does not run while the window lacks focus. The empty `Get-Process -Name retroarch` screenshot was misinterpreted as proof RetroArch had exited. Withdraw that conclusion: process state is unresolved from that output, and do not launch another instance on that basis.
 - The user has not yet confirmed running the proposed verbose-log launch command; do not assume it ran. Keep the existing RetroArch instance as-is, with window focus required for the game to advance. This focus behavior alone does not explain the absent UDP endpoint / NCI timeout. No memory read occurred.
+
+
+### User clarification — RetroArch may actually have been closed during open-window scan
+- Anderson reconsidered the earlier process check and said he likely did close RetroArch while scanning what was open. Treat the process as closed at the time of that check; prior correction is superseded on this point. The foreground-pause behavior is also true in normal use, but does not explain the no-process result in this instance.
+- Next authorized diagnostic step: relaunch once with verbose logging to a project-folder log, accessibility enabled, explicit MesenCE core and the same ROM path. No memory access in this step.

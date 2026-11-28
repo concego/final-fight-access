@@ -120,3 +120,23 @@ Anderson indicou que podemos tentar o RetroArch. Fica acordado usá-lo como **pr
 - **Distinção essencial:** Prism pode falar uma mensagem que o mod lhe enviar; ele não descobre sozinho a cena, lê o framebuffer ou entende o estado de Final Fight 3. O projeto ainda precisa obter/interpretar as informações do jogo e encaminhar mensagens ao Prism.
 - **Questões técnicas abertas:** qual parte do mod enviaria texto ao Prism? A camada de implementação será nativa em C/C++ ou terá de integrar-se a outro ambiente? O uso via processo auxiliar/IPC seria necessário se a integração for em Lua? Há binding estável que sirva à arquitetura escolhida? Quais backends funcionam de fato no Windows com NVDA e qual mecanismo será usado sem leitor ativo? Como testar interrupção, fila e repetição de fala durante ação rápida?
 - **Leitura inicial:** Prism é um candidato coerente para abstrair saída de fala em uma camada nativa, mas a integração depende da arquitetura do mod. Não é uma decisão de tecnologia, nem foi testado neste projeto.
+
+
+## Estudo de referência: Tekken 3 Access e Tekken3-PC (2026-11-28)
+
+### Como a solução está dividida
+
+- [Tekken3-PC](https://github.com/Muqaddas12/Tekken3-PC) é descrito pelo próprio projeto como um port nativo x86-64 para Windows, executado sem um emulador/launcher convencional. O README diz que recompila estaticamente instruções MIPS R3000A do PlayStation para código x86-64 usando [PSXRecomp](https://github.com/mstan/psxrecomp). A distribuição roda como `Tekken3.exe` e carrega dados extraídos da imagem original do disco em arquivos soltos; o usuário precisa ter a imagem própria e executar o script de extração.
+- [Tekken 3 Access](https://github.com/BlindChallengerX/Tekken3-Access) é uma camada de acessibilidade para esse port, não o emulador nem a técnica de recompilação. A instalação manda iniciar o jogo pelo `Play Tekken 3 Access.exe`; o pacote inclui `T3Access.dll` e `prism.dll`. A documentação informa que a fala passa pelo Prism para o leitor de tela (NVDA etc.) ou pela voz do Windows. O mod lê menus/estados e acrescenta áudio posicional e descrição de filmes.
+- Os READMEs públicos descrevem a arquitetura e os binários, mas o repositório do mod expõe apenas `README.md`, `INSTALL.txt` e `MOD-README.txt`; portanto, não foi possível confirmar a implementação interna dos hooks nem inferir uma arquitetura de código reutilizável a partir deles.
+
+### O que isso pode ensinar a Final Fight 3
+
+- O precedente tem **duas camadas distintas**: um runtime/port do jogo que não exige iniciar um emulador genérico, e um mod/camada de acessibilidade que consulta informações do jogo e envia fala pelo Prism. “Executável independente” não significa jogo refeito do zero nem ausência de origem no console: o port é derivado de instruções do PS1 e exige dados extraídos da cópia local do jogo.
+- O componente Prism só cobre a saída de fala; o trabalho de acessibilidade também depende de conseguir ler estado, texto, menus, personagens e eventos do jogo, além de criar sons/cues.
+- Final Fight 3 é um jogo de SNES. A tecnologia PSXRecomp citada pelo Tekken3-PC recompila código do PlayStation (MIPS R3000A); não pode ser aplicada diretamente ao código SNES. Para imitar a arquitetura seria necessário encontrar ou criar um caminho de port/recompilação compatível com SNES e analisar sua viabilidade, em vez de assumir que esse projeto fornece um método pronto para nosso jogo.
+- Rota distinta, já em avaliação: manter Final Fight 3 rodando em RetroArch/Snes9x e construir uma camada externa/mod que leia o estado por uma interface que ainda precisa ser escolhida. O projeto Tekken inspira separação modular e uso de Prism, mas não demonstra que um mod de SNES possa acessar estado do RetroArch do mesmo jeito.
+
+### Estado
+
+Referência técnica para discussão; nenhuma mudança de arquitetura ou foco foi aprovada. A arquitetura interna do Tekken 3 Access ainda não foi confirmada a partir de código-fonte público nesta inspeção.

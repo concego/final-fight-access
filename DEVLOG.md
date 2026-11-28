@@ -606,3 +606,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### 2026-11-28 — Ready to launch test ROM with MesenCE
 - Anderson provided local ROM path `C:\Users\aande\Documents\TI\programando\ff3\game\Final Fight 3 (USA).sfc` and confirmed RetroArch was closed at 07:07 -03.
 - Next step is a one-time launch with `--accessibility`, explicit `-L C:\RetroArch-Win64\cores\mesen2_libretro.dll`, and that ROM path. Verify `GET_STATUS` reports MesenCE before any NCI RAM read. If status does not identify MesenCE and correct content, stop without attempting a read.
+
+
+### 2026-11-28 — MesenCE launch confirmed; verify NCI status before read
+- Anderson launched the ROM with the MesenCE DLL and `--accessibility` and confirmed it opened normally at 07:09 -03.
+- Next action is a standalone loopback `GET_STATUS` only. Do not run the older generic memory script yet: it would automatically attempt the byte read on any loaded core before verifying the returned core identifier. Read only after status confirms MesenCE and Final Fight 3.

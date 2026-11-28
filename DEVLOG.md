@@ -285,3 +285,10 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - O PowerShell então reporta `Token ')' inesperado`, expressão ausente após `-not`, token `\` inesperado, parênteses de fechamento ausentes e argumento ausente. A configuração não foi alterada.
 - A captura confirma uma divergência entre o comando pretendido e o texto que chegou à CLI: os escapes `\(` e `\)` não pertencem à sintaxe PowerShell. Esta é a causa imediata demonstrada pelas evidências; ainda não está determinado em qual etapa as barras foram introduzidas.
 - Não enviar outra variante longa de comando nem repetir a escrita. Primeiro comparar o texto literal apresentado/copiado com a mensagem original e eliminar a origem da transformação; qualquer retomada deve partir de um método cuja entrada literal possa ser conferida sem ambiguidades.
+
+
+### Correção do diagnóstico das falhas PowerShell — responsabilidade pelo comando enviado
+- Anderson esclareceu que apenas copiou e colou exatamente os comandos que eu forneci.
+- Corrijo o registro anterior: não há evidência de que Anderson tenha alterado o texto, e não devo atribuir a ele nem à cópia a introdução das barras invertidas. A captura mostra o texto que chegou ao PowerShell; a causa de ele conter escapes indevidos não foi determinada.
+- A responsabilidade pelas tentativas repetidas e pelos comandos inadequados é minha: eu deveria ter validado cuidadosamente a sintaxe e analisado a primeira falha antes de enviar outra tentativa.
+- O arquivo de configuração continua sem alteração confirmada. Nenhum novo comando será solicitado nesta etapa. Antes de retomar, revisar a mensagem efetivamente entregue e determinar como evitar novos escapes; então explicar o procedimento e fornecer um único comando PowerShell validado, se Anderson quiser continuar.

@@ -697,3 +697,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### 2026-11-28 07:45 -03 — Unexpected RetroArch closure during MesenCE/NCI diagnostics
 - Anderson reported RetroArch has now closed for an unknown reason. Do not infer it was caused by the delayed-focus status helper; the user had not confirmed running that helper, and no cause is known yet.
 - No RAM read was performed in the MesenCE session. Preserve the current launch log at `C:\Users\aande\Documents\TI\programando\ff3\retroarch-mesen-test.log`; inspect its last lines before relaunching or changing configuration.
+
+
+### 2026-11-28 07:52 -03 — Tail of MesenCE verbose log after reported closure
+- Anderson supplied screenshot of the last 40 lines of `retroarch-mesen-test.log`. It shows core environment setup including `SET_MEMORY_MAPS`, then `[NetCMD] Trazendo a interface de comando na porta 55355.` (bringing up command interface on port 55355), plus playlists. No explicit fatal/crash/exit error appears in the displayed tail.
+- This establishes that NCI startup was logged, but does not show why the RetroArch window closed or prove the NCI event loop processed requests. The screenshot's PowerShell prompt means the log-tail command completed; it is not itself evidence the app is still running. Do not infer crash cause. Next diagnostic can confirm whether RetroArch process is currently running; only then decide whether to resume delayed status-only query.

@@ -438,3 +438,8 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Após Anderson autorizar o teste de leitura, consultei a issue oficial do RetroArch sobre binding de rede: https://github.com/libretro/RetroArch/issues/19459. A issue informa que o NCI chama a inicialização do socket com endereço de servidor nulo, interpretado como `0.0.0.0`; o pedido de endereço configurável foi aberto porque isso permite controle não autenticado de fora do próprio host.
 - A NCI inclui comandos de controle e de escrita de memória, embora nosso plano use apenas leitura. Portanto, não é seguro assumir que habilitá-la na porta UDP 55355 ficará restrito ao localhost.
 - **Estado:** a opção ainda está `false`; nenhuma configuração foi alterada. A autorização para fazer o teste não deve ser interpretada como consentimento para expor uma interface de controle sem proteção. Pausar até definir isolamento/proteção (por exemplo, regra de firewall validada ou sessão sem conectividade externa) e testar que o acesso local continua funcionando.
+
+
+### Autorização para proteger a porta NCI no Firewall do Windows
+- Anderson autorizou criar uma regra do Firewall do Windows para bloquear conexões UDP recebidas na porta 55355 antes de ativar a interface NCI.
+- A regra ainda não foi criada. O próximo passo é fornecer um único comando PowerShell; depois conferir que foi aplicada e testar o acesso local/loopback antes de ativar a NCI.

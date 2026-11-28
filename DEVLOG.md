@@ -670,3 +670,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 ### 2026-11-28 — NCI listener belongs to RetroArch process
 - Anderson's screenshot confirms UDP endpoint `0.0.0.0:55355` is owned by PID 8244, and `Get-Process -Id 8244` identifies `retroarch` at `C:\RetroArch-Win64\retroarch.exe`. Thus the listener is the expected RetroArch instance, not another process.
 - The launched session used MesenCE explicitly and log showed Final Fight 3 ROM load success, though exact active core has not yet been confirmed by NCI status. Next step is to rerun the existing status-only helper now that the actual RetroArch NCI listener is confirmed present. Still no memory read.
+
+
+### 2026-11-28 — GET_STATUS still times out with RetroArch process and UDP listener confirmed live
+- After confirming PID 8244 is `C:\RetroArch-Win64\retroarch.exe` and endpoint `0.0.0.0:55355` belongs to it, Anderson reran status-only helper. Screenshot at 07:38 shows `Sem resposta do RetroArch em 127.0.0.1:55355 dentro de 3 segundos.` Thus timeout occurred while that instance/listener was active. No memory command was sent.
+- The visible PowerShell transcript also includes earlier VERSION attempt/socket error and endpoint/process checks; some earlier failures may have occurred while RetroArch was closed. Current live GET_STATUS timeout is conclusive for this session.
+- Next: run the VERSION-only helper against the current open instance to check whether NCI replies to another valid command. If it replies, distinguish GET_STATUS-specific issue; if it times out/errors, inspect NCI configuration/log and firewall behavior. Do not attempt RAM access until core identity is confirmed.

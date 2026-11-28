@@ -519,3 +519,10 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - **Confirmação:** NCI respondeu em `127.0.0.1:55355`; a regra inbound do Firewall não impediu a comunicação local por loopback. Isso não comprova bloqueio externo, apenas que a chamada local funcionou.
 - Os ParserErrors visíveis no topo da captura são de tentativas anteriores; a execução final do helper após o download respondeu normalmente.
 - Próximo experimento autorizado: consultar `GET_STATUS`, depois tentar uma leitura de 1 byte com `READ_CORE_MEMORY` no endereço candidato `7E0558` (referência publicada `7E055864`, ainda não validada no core/ROM do usuário). Sem escrita, cheat ou alteração de estado do jogo.
+
+
+### Read-only NCI memory probe helper added
+- Added `tools/test-retroarch-nci-memory.ps1` in commit `f13cb58813c4c47afb5563c22dc04076905a6932`.
+- Static review: creates a UDP client, sends `GET_STATUS` to `127.0.0.1:55355`; only if a loaded/playing or paused content response is confirmed, sends exactly one `READ_CORE_MEMORY 7E0558 1` request. If contentless/timeout/unrecognized status, skips memory read. No writes, cheats, reset, input, or other state-changing commands.
+- The candidate address is derived from a published PAR-like code `7E055864`, but its match to this particular ROM/core and meaning are unverified. The probe tests whether the NCI/core memory map can read it, not whether the byte equals a known value.
+- Download and execution by Anderson remain pending.

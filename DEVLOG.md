@@ -549,3 +549,9 @@ Para cada etapa, registrar data, objetivo, decisão ou autorização relacionada
 - Added `tools/test-retroarch-nci-cheevos-read.ps1` in commit `77202c5fd6168e65a9311f6c3ee10b2cebfd61ac`.
 - Static review confirms it sends `GET_STATUS` and, only if content is loaded/paused/playing, sends one read-only `READ_CORE_RAM 7E0558 1` request to `127.0.0.1:55355`; no write/cheat/control commands.
 - This probes whether RetroArch's CHEEVOS path can read the candidate address; it does not assume that the candidate is mapped or that CHEEVOS support is active. Local download and execution remain pending.
+
+
+### CHEEVOS RAM read probe downloaded locally
+- Anderson executou `Invoke-WebRequest` para baixar `test-retroarch-nci-cheevos-read.ps1` na pasta local do projeto; captura mostra retorno ao prompt sem erro após a linha do download.
+- A execução do novo helper ainda está pendente. Os erros de análise vermelhos no topo pertencem a tentativas anteriores e não à linha de download.
+- Próximo passo: executar o script local; ele consulta `GET_STATUS` e, se o jogo estiver carregado, tenta somente `READ_CORE_RAM 7E0558 1` via loopback.
